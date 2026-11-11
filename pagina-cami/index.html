@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Para Ti, Mi Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- Esta es la estructura de la página. Los textos que cambian (nombre, razones, fotos) se llenan desde app.js -->
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Capa del fondo: aquí app.js pone puditos, estrellas y huellitas que flotan -->
+<div class="fondo" id="fondo" aria-hidden="true"></div>
+
+<!-- Botón fijo de la música, abajo a la derecha -->
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Tocar música">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.2A3.5 3.5 0 1 0 11 17.4V8.3l8-1.7v7.6a3.5 3.5 0 1 0 2 3.2V3z"/></svg>
+  <span id="music-txt">Música</span>
+</button>
+
+<div class="wrap">
+
+  <!-- 1. Portada -->
+  <header class="hero">
+    <svg class="star s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg>
+    <svg class="star s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg>
+    <svg class="star s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg>
+
+    <!-- Imagen de portada: queda escondida hasta que pongo una ruta en CONFIG.imagenPortada (app.js) -->
+    <img class="portada-img" id="portada-img" alt="Foto de portada" hidden>
+
+    <!-- Pudín dibujado con SVG (formas simples, sin imagen externa) -->
+    <svg class="pudin" viewBox="0 0 160 170" aria-hidden="true">
+      <ellipse cx="80" cy="152" rx="70" ry="13" fill="#e9b57f"/>
+      <ellipse cx="80" cy="148" rx="64" ry="10" fill="#fffdf4"/>
+      <path d="M32 144 L44 70 Q80 54 116 70 L128 144 Q80 156 32 144Z" fill="#ffe08a"/>
+      <path d="M44 70 Q80 54 116 70 Q118 82 108 84 Q104 98 96 86 Q88 80 80 90 Q76 100 68 86 Q58 92 52 84 Q42 84 44 70Z" fill="#a85a22"/>
+      <ellipse cx="80" cy="68" rx="37" ry="10" fill="#c27a3a"/>
+      <circle cx="80" cy="50" r="11" fill="#d94f5f"/>
+      <path d="M80 40 Q84 30 94 28" stroke="#5b3a22" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M46 98 Q50 126 54 140" stroke="#fff6da" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+    </svg>
+
+    <h1>Feliz<br>cumpleaños<br><span id="nombre">Cami</span></h1>
+    <span class="saludo" aria-live="off"><b id="saludo-txt">Happy birthday</b><small id="saludo-idioma">inglés</small></span>
+    <p class="lead">Hice esto con cariño, 99 razones y una pregunta importante al final.</p>
+    <a class="chip" href="#razones">Empezar</a>
+  </header>
+
+  <!-- 2. Contador de días juntos (se oculta solo si no hay fecha) -->
+  <section class="counter" id="contador" hidden>
+    <div class="row">
+      <strong id="dias">0</strong>
+      <p>días juntos, y contando.</p>
+    </div>
+  </section>
+
+  <div class="divisor" aria-hidden="true"></div>
+
+  <!-- 3. Las 99 razones -->
+  <section id="razones">
+    <div class="section-head">
+      <p class="label">Razones</p>
+      <h2>99 razones por las que te quiero</h2>
+      <p>Saca una al azar, o léelas todas.</p>
+    </div>
+    <div class="frasco">
+      <p class="frasco-num" id="r-num">Razón</p>
+      <p class="frasco-txt" id="r-txt" aria-live="polite">Toca el botón para sacar tu primera razón.</p>
+      <button class="chip boton" id="r-btn" type="button">Sácame una razón</button>
+    </div>
+    <details class="todas">
+      <summary>Ver las 99 razones</summary>
+      <ol id="r-lista"></ol>
+    </details>
+  </section>
+
+  <!-- 4. Fotos (se muestra solo si agregas fotos en app.js) -->
+  <section id="momentos" hidden>
+    <div class="section-head">
+      <p class="label">Nuestros momentos</p>
+      <h2>Lo que ya vivimos</h2>
+    </div>
+    <div class="polaroids" id="fotos-lista"></div>
+  </section>
+
+  <div class="divisor" aria-hidden="true"></div>
+
+  <!-- 5. Invitación -->
+  <section class="invite" id="invitacion">
+    <p class="label">Invitación privada</p>
+    <h2>Amor, estás invitada a <span>un día solo para ti</span></h2>
+    <p class="small" id="inv-sub">Es sorpresa. Lo único que tienes que hacer es decir que sí.</p>
+    <div class="details">
+      <div class="detail"><span class="label">Cuándo</span><b id="d-fecha">Pronto</b></div>
+      <div class="detail"><span class="label">Hora</span><b id="d-hora">Te aviso</b></div>
+      <div class="detail"><span class="label">Dónde</span><b id="d-lugar">Sorpresa</b></div>
+    </div>
+    <div class="arena" id="arena">
+      <button class="btn yes" id="yes" type="button">¡Sí, voy!</button>
+      <button class="btn no" id="no" type="button">No puedo</button>
+    </div>
+    <p class="thanks" id="thanks" hidden>Perfecto, princesa. Ya no te puedes arrepentir.</p>
+  </section>
+
+  <footer>Hecho a mano, solo para ti.</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

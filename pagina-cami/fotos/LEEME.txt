@@ -1,0 +1,9 @@
+Pon aquí tus imágenes (jpg, png o webp).
+
+Imagen de portada (centro de la página, arriba del título):
+  1. Guarda la imagen aquí, por ejemplo fotos/portada.jpg
+  2. En app.js, dentro de CONFIG, cambia  imagenPortada: ""  por  imagenPortada: "fotos/portada.jpg"
+
+Fotos tipo polaroid:  CONFIG.fotos
+Imágenes flotando de fondo:  CONFIG.stickers
+Imagen de fondo completa:  CONFIG.fondoImagen
