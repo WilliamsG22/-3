@@ -1,3 +1,4 @@
-Pon aquí tu canción en formato mp3 (por ejemplo musica/cancion.mp3).
-Luego, en app.js, dentro de CONFIG, cambia  musica: ""  por  musica: "musica/cancion.mp3"
-El botón "Música" (abajo a la derecha) la tocará en bucle.
+Pon aquí tus canciones en formato mp3 (por ejemplo musica/cancion1.mp3, musica/cancion2.mp3).
+Luego, en app.js, dentro de CONFIG.playlist, agrega cada canción así:
+  { titulo: "Nombre", artista: "Artista", src: "musica/cancion1.mp3" }
+También puedes pegar un link de playlist de Spotify o YouTube en CONFIG.spotify o CONFIG.youtube.

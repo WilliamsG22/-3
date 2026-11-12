@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¡La Fiesta Disco de Cami! ♫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="modo-disco">
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="fondo" id="fondo" aria-hidden="true"></div>
+<div class="luces-disco" aria-hidden="true"></div>
+<div class="fiesta-neon-bg" aria-hidden="true">
+  <span class="neon-nota n1">♫</span>
+  <span class="neon-nota n2">✦</span>
+  <span class="neon-nota n3">♪</span>
+  <span class="neon-nota n4">★</span>
+  <span class="neon-nota n5">♫</span>
+  <span class="neon-nota n6">✦</span>
+  <span class="neon-nota n7">♪</span>
+  <span class="neon-nota n8">★</span>
+</div>
+
+<div class="wrap">
+  <nav class="party-nav">
+    <a class="chip boton" href="index.html">← Volver al cumpleaños</a>
+    <button class="chip party-confetti-btn" id="party-boom" type="button">✦ Tirar confeti ✦</button>
+  </nav>
+
+  <section class="rev playlist disco-stage visto" id="playlist">
+    <img class="disco-apoyado-izq" src="videos/gatito-baile.webp" alt="Gatito bailando">
+    <img class="disco-apoyado" src="fotos/pompompurin-disco-retro.png" alt="Pompompurin disco">
+    <div class="bola-disco-wrap" aria-hidden="true">
+      <span class="bola-hilo"></span>
+      <svg class="bola-disco" viewBox="0 0 80 80">
+        <defs>
+          <radialGradient id="discoGrad" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="45%" stop-color="#ffd9ef"/>
+            <stop offset="80%" stop-color="#c39bff"/>
+            <stop offset="100%" stop-color="#6c49a8"/>
+          </radialGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="url(#discoGrad)" stroke="#FFE8A3" stroke-width="2.5"/>
+        <ellipse cx="40" cy="40" rx="36" ry="12" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+        <ellipse cx="40" cy="40" rx="33" ry="24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
+        <ellipse cx="40" cy="40" rx="14" ry="36" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+        <line x1="40" y1="4" x2="40" y2="76" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
+        <line x1="4" y1="40" x2="76" y2="40" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>
+        <path d="M16 14l2 5 5 .5-4 3.4 1.2 5-4.2-2.9-4.2 2.9 1.2-5-4-3.4 5-.5z" fill="#FFE8A3"/>
+        <path d="M64 56l1.6 4 4 .4-3.2 2.6 1 4-3.4-2.3-3.4 2.3 1-4-3.2-2.6 4-.4z" fill="#FFC4D2"/>
+      </svg>
+    </div>
+
+    <div class="section-head">
+      <p class="label">✦ disco mode · pura música ✦</p>
+      <h2>¡La Fiesta de Cami!</h2>
+      <p>Sube el volumen, elige tu canción y deja que brille la pista.</p>
+    </div>
+
+    <div class="playlist-marco">
+      <div class="pl-actual">
+        <div class="pl-disco" id="pl-disco" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="26" height="26" fill="none">
+            <circle cx="20" cy="20" r="17" fill="#2d174d" stroke="#FFE8A3" stroke-width="2"/>
+            <circle cx="20" cy="20" r="11" stroke="rgba(255,196,210,.55)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <circle cx="20" cy="20" r="5" fill="#FFC4D2" stroke="#FFE8A3" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="1.8" fill="#2d174d"/>
+          </svg>
+        </div>
+        <div class="pl-info">
+          <strong id="pl-titulo">Cargando playlist...</strong>
+          <small id="pl-artista">Cajita musical</small>
+        </div>
+        <div class="pl-eq" id="pl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="pl-controles">
+          <button class="pl-btn" id="pl-prev" type="button" aria-label="Canción anterior">⏮</button>
+          <button class="pl-btn pl-play" id="pl-play" type="button" aria-pressed="false" aria-label="Reproducir o pausar">▶</button>
+          <button class="pl-btn" id="pl-next" type="button" aria-label="Siguiente canción">⏭</button>
+        </div>
+      </div>
+      <div class="pl-barra-wrap" id="pl-barra-wrap" hidden>
+        <span id="pl-tiempo-act">0:00</span>
+        <input class="pl-barra" id="pl-barra" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción">
+        <span id="pl-tiempo-tot">0:00</span>
+      </div>
+      <div class="disco-viz" id="disco-viz" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <ol class="pl-lista" id="pl-lista"></ol>
+      <div class="cancion-marco" id="cancion-player" hidden></div>
+    </div>
+  </section>
+
+  <section class="pista-sola" id="pista-baile" aria-label="Pista de baile con Pompompurin">
+    <div class="pista-escenario">
+      <img class="pista-gatito-naranja" src="videos/gatito-naranja.webp" alt="Gatito naranja bailando">
+      <img class="bailarin-solo" id="pom-bailarin" src="videos/nuestro-baile.webp" alt="Pompompurin bailando">
+    </div>
+  </section>
+
+  <div class="gatitos-fila-final">
+    <img class="gatitos-final" src="videos/gatitos-sincro.webp" alt="Gatitos bailando sincronizados">
+    <img class="gatitos-final" src="videos/gatitos-trio.webp" alt="Gatitos bailando">
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

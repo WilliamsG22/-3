@@ -1,0 +1,4 @@
+Pon aquí tus videos bailando en formato .mp4 o .webm (por ejemplo videos/baile1.mp4).
+Luego, en app.js, dentro de CONFIG.videosBaile, agrégalos así:
+  { titulo: "Nuestro baile", src: "videos/baile1.mp4" }
+También puedes pegar links de YouTube: { titulo: "Baile", src: "https://www.youtube.com/watch?v=xxxx" }

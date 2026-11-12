@@ -8,15 +8,22 @@
 var CONFIG = {
   nombre: "Cami",
 
-  /* MÚSICA: 3 formas (se pueden usar juntas).
-     1) Archivo mp3 propio: guardo el archivo en la carpeta "musica" y escribo la ruta. Suena con el botón Música.
-        Ejemplo: musica: "musica/cancion.mp3"   (si queda vacío, suena la cajita musical de siempre)
-     2) Spotify: pego el link de una canción o playlist. Ejemplo: "https://open.spotify.com/track/xxxx"
-     3) YouTube: pego el link del video. Ejemplo: "https://www.youtube.com/watch?v=xxxx"
-     Spotify y YouTube aparecen en una sección "Nuestra canción" con su reproductor. */
-  musica: "",
+  /* MÚSICA Y PLAYLIST:
+     1) Playlist propia (mp3): pongo los archivos en la carpeta "musica" y los agrego aquí abajo.
+        Ejemplo: { titulo: "Nuestra canción", artista: "Artista", src: "musica/cancion1.mp3" }
+        Si src queda vacío (""), suena una melodía de cajita musical para que siempre funcione.
+     2) Spotify: pego el link de una playlist o canción. Ejemplo: "https://open.spotify.com/playlist/xxxx"
+     3) YouTube: pego el link de un video o playlist. Ejemplo: "https://www.youtube.com/playlist?list=xxxx" */
+  playlist: [
+    { titulo: "Sweet Thing", artista: "Yazoo", src: "musica/sweet-thing.mp3" }
+  ],
+  musica: "musica/sweet-thing.mp3",
   spotify: "",
   youtube: "",
+
+  /* Pista de baile (videos en playlist.html): pon tus .mp4 en la carpeta "videos" y anótalos aquí.
+     Ejemplo: { titulo: "Nuestro baile", src: "videos/baile1.mp4" } (también acepta links de YouTube) */
+  videosBaile: [],
 
   /* Imagen de la portada: va al centro, arriba del título. Ejemplo: "fotos/portada.jpg"
      Si la dejo vacía, se ve el pudín dibujado */
@@ -197,11 +204,11 @@ var CONFIG = {
     revs.forEach(function (el) { vigia.observe(el); });
   }
 
-  /* Primero relleno los textos simples con lo que puse en CONFIG */
-  $("nombre").textContent = CONFIG.nombre;
-  $("d-fecha").textContent = CONFIG.fecha;
-  $("d-hora").textContent = CONFIG.hora;
-  $("d-lugar").textContent = CONFIG.lugar;
+  /* Primero relleno los textos simples con lo que puse en CONFIG (si existen en esta página) */
+  if ($("nombre")) $("nombre").textContent = CONFIG.nombre;
+  if ($("d-fecha")) $("d-fecha").textContent = CONFIG.fecha;
+  if ($("d-hora")) $("d-hora").textContent = CONFIG.hora;
+  if ($("d-lugar")) $("d-lugar").textContent = CONFIG.lugar;
 
   /* --- GIFs laterales: cada lado cambia de GIF solo, con un desvanecido suave --- */
   [["gif-izq", CONFIG.gifsIzquierda], ["gif-der", CONFIG.gifsDerecha]].forEach(function (par) {
@@ -221,7 +228,7 @@ var CONFIG = {
   });
 
   /* --- Imagen de la portada: si puse una, la muestro y escondo el pudín dibujado --- */
-  if (CONFIG.imagenPortada) {
+  if (CONFIG.imagenPortada && $("portada-img")) {
     var pImg = $("portada-img");
     var pudinDibujo = document.querySelector(".pudin");
     pImg.onerror = function () {          /* si la ruta está mal, vuelvo a mostrar el pudín */
@@ -234,6 +241,7 @@ var CONFIG = {
   }
 
   /* --- "Feliz cumpleaños" en un idioma distinto cada 2,6 segundos --- */
+  if ($("saludo-txt")) {
   var ai = 0;
   var saludoCaja = $("saludo-txt").parentNode;
   function mostrarSaludo() {
@@ -252,10 +260,12 @@ var CONFIG = {
     }, 2600);
   }
 
+  }
+
   /* --- Contador de días --- */
   /* Resto la fecha de hoy menos la fecha de inicio. Un día tiene 86400000 milisegundos */
   var inicio = new Date(CONFIG.desde + "T00:00:00");
-  if (!isNaN(inicio)) {
+  if (!isNaN(inicio) && $("dias") && $("contador")) {
     var hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
     var dias = Math.max(0, Math.round((hoy - inicio) / 86400000));
@@ -264,7 +274,7 @@ var CONFIG = {
   }
 
   /* --- Las 99 razones --- */
-  /* Lista completa: recorro el arreglo y creo un <li> por cada razón */
+  if ($("r-lista") && $("r-btn")) {
   CONFIG.razones.forEach(function (txt, i) {
     var li = document.createElement("li");
     var num = document.createElement("b");
@@ -291,8 +301,10 @@ var CONFIG = {
     $("r-btn").textContent = "Otra razón";
   });
 
+  }
+
   /* --- Fotos: solo aparece la sección si hay fotos en CONFIG.fotos --- */
-  if (CONFIG.fotos.length) {
+  if (CONFIG.fotos.length && $("fotos-lista") && $("momentos")) {
     CONFIG.fotos.forEach(function (ft) {
       var fig = document.createElement("figure");
       fig.className = "polaroid";
@@ -350,7 +362,7 @@ var CONFIG = {
     document.body.style.backgroundAttachment = "fixed";
   }
 
-  /* --- Chispas que siguen el dedo o el mouse --- */
+  /* --- Chispas que siguen el dedo o el mouse + mini destello al hacer clic --- */
   var ultimaChispa = 0;
   if (!reduce) {
     addEventListener("pointermove", function (e) {
@@ -364,9 +376,28 @@ var CONFIG = {
       document.body.appendChild(ch);
       setTimeout(function () { ch.remove(); }, 700);   /* la borro cuando termina la animación */
     });
+    var simbolosClick = ["♡", "✦", "🐾"];
+    addEventListener("pointerdown", function (e) {
+      for (var i = 0; i < 4; i++) {
+        var el = document.createElement("span");
+        el.className = "chispa-click";
+        el.textContent = simbolosClick[i % simbolosClick.length];
+        el.style.color = i % 2 === 0 ? "#f08aa5" : "#f0b24a";
+        el.style.left = e.clientX + "px";
+        el.style.top = e.clientY + "px";
+        var ang = (Math.PI * 2 * i) / 4 + (Math.random() - 0.5) * 0.6;
+        var dist = 20 + Math.random() * 18;
+        el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+        el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 10) + "px");
+        el.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 50) + "deg");
+        document.body.appendChild(el);
+        setTimeout((function (node) { return function () { node.remove(); }; })(el), 650);
+      }
+    });
   }
 
   /* --- Botón "No" que se escapa --- */
+  if ($("no") && $("arena")) {
   var no = $("no"), arena = $("arena"), intentos = 0;
   var textos = ["No puedo", "¿Segura?", "Piénsalo, bebé", "Casi", "Ni lo intentes", "Rendirse es lindo"];
   function huir() {
@@ -382,8 +413,11 @@ var CONFIG = {
   no.addEventListener("touchstart", function (e) { e.preventDefault(); huir(); }, { passive: false }); /* en celular */
   no.addEventListener("click", huir);
 
+  }
+
   /* --- Confeti (se dibuja en un canvas que cubre toda la pantalla) --- */
-  var cv = $("confetti"), cx = cv.getContext("2d"), piezas = [], corriendo = false;
+  var cv = $("confetti"), cx = cv ? cv.getContext("2d") : null, piezas = [], corriendo = false;
+  if (cv && cx) {
   function ajustar() { cv.width = innerWidth; cv.height = innerHeight; }
   addEventListener("resize", ajustar);
   ajustar();
@@ -413,7 +447,9 @@ var CONFIG = {
     else { corriendo = false; cx.clearRect(0, 0, cv.width, cv.height); }
   }
 
+  }
   /* Cuando dice que sí: escondo los botones, muestro el mensaje y lanzo confeti */
+  if ($("yes")) {
   $("yes").addEventListener("click", function () {
     arena.hidden = true;
     $("thanks").hidden = false;
@@ -422,9 +458,12 @@ var CONFIG = {
   });
 
 
+  }
+
   /* --- Sorpresas: carta y regalo se despliegan al tocarlos --- */
   function alternarRevelacion(botonId, contenidoId, textoAbierto, textoCerrado) {
     var boton = $(botonId), contenido = $(contenidoId);
+    if (!boton || !contenido) return;
     boton.addEventListener("click", function () {
       var abrir = contenido.hidden; contenido.hidden = !abrir;
       boton.setAttribute("aria-expanded", abrir ? "true" : "false");
@@ -434,6 +473,7 @@ var CONFIG = {
   }
   alternarRevelacion("abrir-carta", "carta-contenido", "Cerrar carta ♡", "Abrir carta ♡");
   alternarRevelacion("abrir-regalo", "regalo-contenido", "Cerrar regalo ♡", "Abrir regalo ♡");
+  if ($("soplar-velas")) {
   $("soplar-velas").addEventListener("click", function () {
     var pastel = document.querySelector(".pastel"); pastel.classList.add("apagado");
     pastel.setAttribute("aria-label", "Pastel con las velitas apagadas");
@@ -441,80 +481,295 @@ var CONFIG = {
     $("soplar-velas").disabled = true; if (!reduce) { lanzar(); }
   });
 
-  /* --- Reproductor de Spotify / YouTube (solo aparece si puse un link en CONFIG) --- */
+  }
+
+  /* --- Reproductor de Spotify / YouTube (playlist o canción en CONFIG) --- */
   var embed = "";
   var sp = /open\.spotify\.com\/(track|playlist|album|episode)\/([A-Za-z0-9]+)/.exec(CONFIG.spotify || "");
-  var yt = /(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/.exec(CONFIG.youtube || "");
+  var ytList = /[?&]list=([A-Za-z0-9_-]+)/.exec(CONFIG.youtube || "");
+  var ytVid = /(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/.exec(CONFIG.youtube || "");
   if (sp) { embed = "https://open.spotify.com/embed/" + sp[1] + "/" + sp[2] + "?theme=0"; }
-  else if (yt) { embed = "https://www.youtube.com/embed/" + yt[1]; }
-  if (embed) {
+  else if (ytList) { embed = "https://www.youtube.com/embed/videoseries?list=" + ytList[1]; }
+  else if (ytVid) { embed = "https://www.youtube.com/embed/" + ytVid[1]; }
+  if (embed && $("cancion-player")) {
     var fr = document.createElement("iframe");
     fr.src = embed;
-    fr.title = "Reproductor de música";
+    fr.title = "Reproductor de playlist";
     fr.loading = "lazy";
     fr.allow = "autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture";
     fr.className = sp ? "reproductor spotify" : "reproductor youtube";
     $("cancion-player").appendChild(fr);
-    $("cancion").hidden = false;
+    $("cancion-player").hidden = false;
   }
 
-  /* --- Cajita musical --- */
-  /* Uso la Web Audio API: genero los sonidos con código, sin archivo de música.
-     Cada nota es una frecuencia en Hz. Los navegadores solo dejan sonar después de un clic. */
-  var NOTAS = { G4: 392, A4: 440, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5 };
-  /* 0 significa silencio. Esta melodía la inventé yo, así que la puedo cambiar libremente */
-  var MELODIA = ["E5","G5","A5","G5","E5","D5","C5",0, "D5","E5","G5","E5","D5","C5","A4",0,
-                 "E5","G5","A5","C6","A5","G5","E5",0, "D5","E5","D5","C5","A4","C5","C5",0];
-  var ctx = null, sonando = false, paso = 0, timer = null, btn = $("music");
+  /* --- Playlist interactiva + Cajita musical --- */
+  var NOTAS = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, C6: 1046.5 };
+  var MELODIAS = [
+    ["E5","G5","A5","G5","E5","D5","C5",0, "D5","E5","G5","E5","D5","C5","A4",0, "E5","G5","A5","C6","A5","G5","E5",0, "D5","E5","D5","C5","A4","C5","C5",0],
+    ["C5","E5","G5","C6","G5","E5","F5","D5", 0,"D5","F5","A5","G5","E5","C5",0, "E5","G5","C6","A5","G5","F5","E5","D5", "C5","E5","G5","E5","C5",0],
+    ["G4","C5","E5","G5","E5","C5","A4","C5", "D5","F5","A5","G5","E5","D5","C5",0, "G4","C5","E5","A5","G5","E5","D5","F5", "E5","D5","C5",0]
+  ];
+  var canciones = (CONFIG.playlist && CONFIG.playlist.length)
+    ? CONFIG.playlist.slice()
+    : [{ titulo: "Cajita de Pompompurin", artista: "Melodía dulce", src: CONFIG.musica || "" }];
+  if (CONFIG.musica && canciones[0] && !canciones[0].src) {
+    canciones[0] = { titulo: "Nuestra canción", artista: "Música especial", src: CONFIG.musica };
+  }
 
+  var indice = 0, ctx = null, sonando = false, paso = 0, timer = null;
+  var audio = new Audio();
+  var btn = $("music"), plPlay = $("pl-play"), plDisco = $("pl-disco"), plBarra = $("pl-barra"), plWrap = $("pl-barra-wrap");
+
+  function fmtTiempo(s) {
+    if (!isFinite(s) || s < 0) return "0:00";
+    var m = Math.floor(s / 60), seg = Math.floor(s % 60);
+    return m + ":" + (seg < 10 ? "0" : "") + seg;
+  }
   function nota(freq, t) {
-    /* dos ondas (una suave y otra más aguda) para que suene a campanita */
     var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
     o.type = "triangle"; o.frequency.value = freq;
     o2.type = "sine"; o2.frequency.value = freq * 2;
-    /* el volumen sube rápido y baja despacio, como una cajita musical */
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.16, t + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
     o.connect(g); o2.connect(g); g.connect(ctx.destination);
     o.start(t); o2.start(t); o.stop(t + 1.2); o2.stop(t + 1.2);
   }
-  function tocar() {
-    if (!sonando) return;
-    var n = MELODIA[paso % MELODIA.length];
-    if (n) nota(NOTAS[n], ctx.currentTime + 0.02);
+  function tocarMelodia() {
+    if (!sonando || canciones[indice].src) return;
+    var mel = MELODIAS[indice % MELODIAS.length];
+    var n = mel[paso % mel.length];
+    if (n && NOTAS[n]) nota(NOTAS[n], ctx.currentTime + 0.02);
     paso++;
-    timer = setTimeout(tocar, 420);   /* 420 ms entre notas: más número = más lento */
+    timer = setTimeout(tocarMelodia, 420);
   }
-  function actualizarBoton() {
-    btn.setAttribute("aria-pressed", sonando ? "true" : "false");
-    btn.setAttribute("aria-label", sonando ? "Pausar música" : "Tocar música");
-    $("music-txt").textContent = sonando ? "Pausar" : "Música";
+  function renderLista() {
+    var ul = $("pl-lista");
+    if (!ul) return;
+    ul.innerHTML = "";
+    canciones.forEach(function (c, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pl-item" + (i === indice ? " activa" : "");
+      b.innerHTML = '<span class="pl-num">' + (i + 1) + '</span>'
+        + '<span class="pl-txt"><b></b><span></span></span>'
+        + '<span class="pl-estado">' + (i === indice && sonando ? "♫ Sonando" : "▶") + '</span>';
+      b.querySelector("b").textContent = c.titulo || ("Canción " + (i + 1));
+      b.querySelector("span.pl-txt span").textContent = c.artista || (c.src ? "Archivo MP3" : "Cajita musical");
+      b.addEventListener("click", function () {
+        if (i === indice) { alternarPlay(); }
+        else { seleccionar(i, true); }
+      });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
   }
-  var audio = null;
-  if (CONFIG.musica) {
-    audio = new Audio(CONFIG.musica);
-    audio.loop = true;
-    audio.addEventListener("error", function () { audio = null; });   /* si la ruta está mal, uso la cajita */
+
+  /* --- Ritmo de la música (visualizador + luces + Pompompurin) --- */
+  var viz = $("disco-viz"), vizBars = viz ? viz.querySelectorAll("span") : [];
+  var analyser = null, freqData = null, fuenteAudioConectada = false, ritmoRaf = null;
+
+  function conectarAnalizador() {
+    if (fuenteAudioConectada || location.protocol === "file:") return;
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var srcNode = ctx.createMediaElementSource(audio);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 64;
+      srcNode.connect(analyser);
+      analyser.connect(ctx.destination);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      fuenteAudioConectada = true;
+    } catch (e) { analyser = null; }
   }
-  btn.addEventListener("click", function () {
-    if (audio) {
-      if (audio.paused) {
-        audio.play().then(function () { sonando = true; actualizarBoton(); })
-          .catch(function () { audio = null; btn.click(); });
-      } else { audio.pause(); sonando = false; actualizarBoton(); }
+
+  function loopRitmo(ts) {
+    if (!sonando) {
+      document.body.classList.remove("en-ritmo");
+      document.body.style.setProperty("--beat", "0");
+      for (var k = 0; k < vizBars.length; k++) vizBars[k].style.height = "6px";
+      ritmoRaf = null;
+      return;
+    }
+    document.body.classList.add("en-ritmo");
+    var beat = 0;
+    if (analyser && freqData) {
+      analyser.getByteFrequencyData(freqData);
+      var bass = (freqData[0] + freqData[1] + freqData[2]) / (3 * 255);
+      beat = Math.min(1, bass * 1.35);
+      for (var i = 0; i < vizBars.length; i++) {
+        var val = freqData[i % freqData.length] / 255;
+        vizBars[i].style.height = Math.round(6 + val * 30) + "px";
+      }
+    } else {
+      // Sincronizado a 120 BPM (500 ms por pulso) cuando se abre local como archivo
+      var t = (ts % 500) / 500;
+      beat = Math.pow(1 - t, 2.2);
+      for (var j = 0; j < vizBars.length; j++) {
+        var wave = 0.35 + 0.65 * Math.abs(Math.sin(ts * 0.008 + j * 0.55));
+        var h = 6 + (beat * 0.65 + wave * 0.35) * 28;
+        vizBars[j].style.height = Math.round(h) + "px";
+      }
+    }
+    document.body.style.setProperty("--beat", beat.toFixed(3));
+    ritmoRaf = requestAnimationFrame(loopRitmo);
+  }
+
+  function actualizarUI() {
+    var actual = canciones[indice] || {};
+    if ($("pl-titulo")) $("pl-titulo").textContent = actual.titulo || "Nuestra música";
+    if ($("pl-artista")) $("pl-artista").textContent = actual.artista || (actual.src ? "Archivo MP3" : "Cajita musical");
+    if (plPlay) {
+      plPlay.textContent = sonando ? "❚❚" : "▶";
+      plPlay.setAttribute("aria-pressed", sonando ? "true" : "false");
+    }
+    if (plDisco) plDisco.classList.toggle("girando", sonando);
+    if ($("pl-eq")) $("pl-eq").classList.toggle("activo", sonando);
+    if (plWrap) plWrap.hidden = !actual.src;
+    if (btn) {
+      btn.setAttribute("aria-pressed", sonando ? "true" : "false");
+      btn.setAttribute("aria-label", sonando ? "Pausar música" : "Tocar música");
+    }
+    if ($("music-txt")) $("music-txt").textContent = sonando ? "Pausar" : "Música";
+    renderLista();
+    if (sonando && !ritmoRaf) ritmoRaf = requestAnimationFrame(loopRitmo);
+  }
+  function detenerTodo() {
+    clearTimeout(timer);
+    if (!audio.paused) audio.pause();
+    sonando = false;
+  }
+  function iniciarActual() {
+    var actual = canciones[indice];
+    if (actual.src) {
+      if (audio.getAttribute("data-src") !== actual.src) {
+        audio.src = actual.src;
+        audio.setAttribute("data-src", actual.src);
+      }
+      conectarAnalizador();
+      audio.play().then(function () {
+        sonando = true;
+        actualizarUI();
+
+  /* --- Cambio sorpresa de baile de Pompompurin en la pista --- */
+  var pomBailarin = $("pom-bailarin");
+  if (pomBailarin) {
+    var baile1 = "videos/nuestro-baile.webp";
+    var baile2 = "videos/pompompurin-baile2.webp";
+    var pre2 = new Image();
+    pre2.src = baile2;
+    function cicloBaile() {
+      setTimeout(function () {
+        pomBailarin.src = baile2;
+        setTimeout(function () {
+          pomBailarin.src = baile1;
+          cicloBaile();
+        }, 4000);
+      }, 8000);
+    }
+    cicloBaile();
+  }
+
+
+  /* --- Pista de Baile (videos bailando en playlist.html) --- */
+  if ($("pista-grid")) {
+    var pGrid = $("pista-grid"), pVacio = $("pista-vacio"), pInput = $("pista-file");
+    function agregarVideoPista(titulo, src) {
+      if (!src) return;
+      var card = document.createElement("article");
+      card.className = "pista-video-card";
+      var ytV = /(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/.exec(src);
+      if (ytV) {
+        var ifr = document.createElement("iframe");
+        ifr.src = "https://www.youtube.com/embed/" + ytV[1];
+        ifr.title = titulo || "Video de baile";
+        ifr.loading = "lazy";
+        ifr.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+        card.appendChild(ifr);
+      } else {
+        var vid = document.createElement("video");
+        vid.src = src;
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.loop = true;
+        card.appendChild(vid);
+      }
+      var cap = document.createElement("p");
+      cap.textContent = titulo || "Bailando ♫";
+      card.appendChild(cap);
+      pGrid.appendChild(card);
+      if (pVacio) pVacio.hidden = true;
+    }
+    (CONFIG.videosBaile || []).forEach(function (v) {
+      agregarVideoPista(v.titulo, v.src);
+    });
+    if (pInput) {
+      pInput.addEventListener("change", function () {
+        Array.prototype.slice.call(pInput.files || []).forEach(function (file) {
+          var url = URL.createObjectURL(file);
+          agregarVideoPista(file.name.replace(/\.[^.]+$/, ""), url);
+        });
+      });
+    }
+  }
+
+      }).catch(function () {
+        actual.src = "";
+        iniciarActual();
+      });
       return;
     }
     try {
       if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); }
       if (ctx.state === "suspended") { ctx.resume(); }
-      sonando = !sonando;
+      sonando = true;
+      paso = 0;
       clearTimeout(timer);
-      if (sonando) { tocar(); }
-      actualizarBoton();
+      tocarMelodia();
+      actualizarUI();
     } catch (e) {
       sonando = false;
-      actualizarBoton();
+      actualizarUI();
+    }
+  }
+  function seleccionar(i, autoPlay) {
+    detenerTodo();
+    indice = (i + canciones.length) % canciones.length;
+    if (plBarra) plBarra.value = 0;
+    if ($("pl-tiempo-act")) $("pl-tiempo-act").textContent = "0:00";
+    if ($("pl-tiempo-tot")) $("pl-tiempo-tot").textContent = "0:00";
+    if (autoPlay) { iniciarActual(); }
+    else { actualizarUI(); }
+  }
+  function alternarPlay() {
+    if (sonando) { detenerTodo(); actualizarUI(); }
+    else { iniciarActual(); }
+  }
+
+  audio.addEventListener("timeupdate", function () {
+    if (!audio.duration) return;
+    if (plBarra) plBarra.value = Math.round((audio.currentTime / audio.duration) * 100);
+    if ($("pl-tiempo-act")) $("pl-tiempo-act").textContent = fmtTiempo(audio.currentTime);
+    if ($("pl-tiempo-tot")) $("pl-tiempo-tot").textContent = fmtTiempo(audio.duration);
+  });
+  audio.addEventListener("ended", function () { seleccionar(indice + 1, true); });
+  audio.addEventListener("error", function () {
+    if (canciones[indice] && canciones[indice].src) {
+      canciones[indice].src = "";
+      if (sonando) iniciarActual();
+      else actualizarUI();
     }
   });
+  if (plBarra) plBarra.addEventListener("input", function () {
+    if (audio.duration) audio.currentTime = (plBarra.value / 100) * audio.duration;
+  });
+
+  if (plPlay) plPlay.addEventListener("click", alternarPlay);
+  if (btn) btn.addEventListener("click", alternarPlay);
+  if ($("pl-prev")) $("pl-prev").addEventListener("click", function () { seleccionar(indice - 1, sonando); });
+  if ($("pl-next")) $("pl-next").addEventListener("click", function () { seleccionar(indice + 1, sonando); });
+  if ($("party-boom")) $("party-boom").addEventListener("click", function () { if (!reduce && typeof lanzar === "function") lanzar(); });
+  actualizarUI();
 })();
