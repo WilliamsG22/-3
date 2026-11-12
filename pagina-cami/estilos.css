@@ -288,7 +288,8 @@ footer::before { content: "🐾 "; } footer::after { content: " 🐾"; }
   }
   .gif-izq { right: calc(50% + 510px + 28px); --giro: -3deg; }
   .gif-der { left: calc(50% + 510px + 28px); --giro: 3deg; animation-delay: -2.5s; }
-  .gif-lado img { display: block; width: 100%; height: auto; border-radius: 18px; background: var(--vainilla); }
+  .gif-lado .marco-gif { aspect-ratio: 1 / 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 18px; background: radial-gradient(circle at 50% 40%, #fffdf5, var(--vainilla)); border: 2px solid #f3dcae; }
+  .gif-lado img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transition: opacity .45s ease; }
   .gif-lado p { margin-top: 8px; font-family: var(--f-mano); font-size: 22px; font-weight: 700; color: var(--caramelo); }
   .gif-lado .cinta {
     position: absolute; top: -12px; left: 50%; width: 76px; height: 22px; transform: translateX(-50%) rotate(-4deg);
@@ -314,10 +315,19 @@ footer::before { content: "🐾 "; } footer::after { content: " 🐾"; }
   }
   .gif-izq { left: 14px; right: auto; --giro: -3deg; }
   .gif-der { right: 14px; left: auto; --giro: 3deg; animation-delay: -2.5s; }
-  .gif-lado img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--vainilla); }
+  .gif-lado .marco-gif { aspect-ratio: 1 / 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 18px; background: radial-gradient(circle at 50% 40%, #fffdf5, var(--vainilla)); border: 2px solid #f3dcae; }
+  .gif-lado img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transition: opacity .45s ease; }
   .gif-lado p { margin-top: 6px; font-family: var(--f-mano); font-size: 19px; font-weight: 700; color: var(--caramelo); }
   .gif-lado .cinta {
     position: absolute; top: -11px; left: 50%; width: 64px; height: 20px; transform: translateX(-50%) rotate(-4deg);
     background: repeating-linear-gradient(45deg, var(--rosa) 0 8px, #ffd9e2 8px 16px); opacity: .9; border-radius: 3px;
   }
+}
+
+/* ---------- CURSORES (el ratón dentro de la página) ----------
+   Para cambiarlos: guardo mi imagen (PNG de 32x32) en fotos/cursores y cambio el nombre aquí.
+   Los dos números (16 16) son el punto exacto donde hace clic el ratón. */
+html { cursor: url("fotos/cursores/cursor-pata.png") 16 16, auto; }
+:is(a, button, summary, label, .boton, .chip, .btn, .music, [role="button"]):not(:disabled) {
+  cursor: url("fotos/cursores/cursor-corazon.png") 16 16, pointer;
 }

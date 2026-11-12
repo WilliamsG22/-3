@@ -23,10 +23,22 @@ var CONFIG = {
   imagenPortada: "fotos/portada.png",
 
   /* GIFs a los lados de la página (solo se ven en pantallas de más de 900px de ancho).
-     Para cambiar uno: lo guardo en la carpeta "fotos" y cambio la ruta.
-     Si dejo la ruta vacía (""), ese lado no se muestra */
-  gifIzquierda: "fotos/sanrio-pom.gif",
-  gifDerecha: "fotos/sanrio-pom-pom-purin.gif",
+     Cada lado puede tener varios GIFs: van cambiando solos cada pocos segundos.
+     Los GIFs están en la carpeta "fotos/gif_bordes". Si dejo la lista vacía ([]), ese lado no se muestra */
+  gifsIzquierda: [
+    "fotos/gif_bordes/sanrio-pom.gif",
+    "fotos/gif_bordes/purin-sanrio.gif",
+    "fotos/gif_bordes/sanrio-napoli.gif",
+    "fotos/gif_bordes/emoji-sanrio.gif",
+    "fotos/gif_bordes/love-love-this.gif"
+  ],
+  gifsDerecha: [
+    "fotos/gif_bordes/sanrio-pom-pom-purin.gif",
+    "fotos/gif_bordes/sanrio-emoji.gif",
+    "fotos/gif_bordes/emoji-sanrio-2.gif",
+    "fotos/gif_bordes/emoji-sanrio-3.gif"
+  ],
+  segundosPorGif: 7,
 
   /* Fecha en que empezamos, en formato AAAA-MM-DD */
   desde: "2025-12-07",
@@ -191,10 +203,21 @@ var CONFIG = {
   $("d-hora").textContent = CONFIG.hora;
   $("d-lugar").textContent = CONFIG.lugar;
 
-  /* --- GIFs laterales: muestro cada lado solo si hay ruta en CONFIG --- */
-  [["gif-izq", CONFIG.gifIzquierda], ["gif-der", CONFIG.gifDerecha]].forEach(function (par) {
-    var caja = $(par[0]), img = $(par[0] + "-img");
-    if (caja && img && par[1]) { img.src = par[1]; caja.hidden = false; }
+  /* --- GIFs laterales: cada lado cambia de GIF solo, con un desvanecido suave --- */
+  [["gif-izq", CONFIG.gifsIzquierda], ["gif-der", CONFIG.gifsDerecha]].forEach(function (par) {
+    var caja = $(par[0]), img = $(par[0] + "-img"), lista = par[1] || [], pos = 0;
+    if (!caja || !img || !lista.length) return;
+    img.src = lista[0]; caja.hidden = false;
+    if (lista.length < 2) return;
+    setInterval(function () {
+      pos = (pos + 1) % lista.length;
+      var siguiente = new Image();           /* cargo el siguiente antes de mostrarlo, así no se corta */
+      siguiente.onload = function () {
+        img.style.opacity = "0";
+        setTimeout(function () { img.src = lista[pos]; img.style.opacity = "1"; }, 450);
+      };
+      siguiente.src = lista[pos];
+    }, (CONFIG.segundosPorGif || 7) * 1000);
   });
 
   /* --- Imagen de la portada: si puse una, la muestro y escondo el pudín dibujado --- */
