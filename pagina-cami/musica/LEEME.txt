@@ -1,0 +1,3 @@
+Pon aquí tu canción en formato mp3 (por ejemplo musica/cancion.mp3).
+Luego, en app.js, dentro de CONFIG, cambia  musica: ""  por  musica: "musica/cancion.mp3"
+El botón "Música" (abajo a la derecha) la tocará en bucle.

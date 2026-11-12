@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Para Ti, Mi Amor</title>
+  <title>Un cumpleaños mágico para Cami ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -23,13 +23,22 @@
   <span id="music-txt">Música</span>
 </button>
 
+<!-- GIFs laterales: se ven a los lados de la página en pantallas anchas (rutas en CONFIG.gifIzquierda y CONFIG.gifDerecha, app.js) -->
+<aside class="gif-lado gif-izq" id="gif-izq" aria-hidden="true" hidden><span class="cinta"></span><img id="gif-izq-img" alt=""><p>♡ pudín feliz ♡</p></aside>
+<aside class="gif-lado gif-der" id="gif-der" aria-hidden="true" hidden><span class="cinta"></span><img id="gif-der-img" alt=""><p>✦ pide un deseo ✦</p></aside>
+
 <div class="wrap">
 
   <!-- 1. Portada -->
   <header class="hero">
-    <svg class="star s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg>
-    <svg class="star s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg>
-    <svg class="star s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg>
+    <span class="deco d1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15.5 2 12.5 2 8.8A5 5 0 0 1 12 7a5 5 0 0 1 10 1.8c0 3.7-3 6.7-10 12.200z"/></svg></span>
+    <span class="deco d2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg></span>
+    <span class="deco d3" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="26" cy="15" r="6"/><circle cx="38" cy="15" r="6"/><circle cx="50" cy="26" r="6"/></svg></span>
+    <span class="deco d4" aria-hidden="true"><svg viewBox="0 0 40 40" fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/><circle cx="20" cy="20" r="6" fill="#FFE8A3"/></svg></span>
+    <span class="deco d5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></span>
+    <span class="deco d6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15.5 2 12.5 2 8.8A5 5 0 0 1 12 7a5 5 0 0 1 10 1.8c0 3.7-3 6.7-10 12.200z"/></svg></span>
+    <span class="deco d7" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="26" cy="15" r="6"/><circle cx="38" cy="15" r="6"/><circle cx="50" cy="26" r="6"/></svg></span>
+    <p class="kicker">✦ mi diario de cumpleaños ✦</p>
 
     <!-- Imagen de portada: queda escondida hasta que pongo una ruta en CONFIG.imagenPortada (app.js) -->
     <img class="portada-img" id="portada-img" alt="Foto de portada" hidden>
@@ -49,11 +58,28 @@
     <h1>Feliz<br>cumpleaños<br><span id="nombre">Cami</span></h1>
     <span class="saludo" aria-live="off"><b id="saludo-txt">Happy birthday</b><small id="saludo-idioma">inglés</small></span>
     <p class="lead">Hice esto con cariño, 99 razones y una pregunta importante al final.</p>
-    <a class="chip" href="#razones">Empezar</a>
+    <p class="mensaje">Hoy el mundo de Pompompurin se llena de pudín, estrellitas y mucho cariño para ti ♡</p>
+    <a class="chip" href="#sorpresas">Descubrir sorpresas ♡</a>
   </header>
 
+
+  <section class="rev sorpresas" id="sorpresas">
+    <div class="section-head"><p class="label">Un pequeño mundo para ti</p><h2>Hay sorpresas esperándote ♡</h2><p>Elige una cajita para descubrir lo que preparé.</p></div>
+    <div class="sorpresas-grid">
+      <article class="sorpresa-card"><div class="sorpresa-emoji" aria-hidden="true"><img src="fotos/carta-pompompurin.png" alt=""></div><p class="label">Un mensaje especial</p><h3>Una carta para Cami</h3><p>Unas palabras guardadas especialmente para ti.</p><button class="chip boton" id="abrir-carta" type="button" aria-expanded="false" aria-controls="carta-contenido">Abrir carta ♡</button><div class="revelacion" id="carta-contenido" hidden><p>¡Feliz cumpleaños, Cami! Espero que este nuevo año esté lleno de momentos bonitos, risas y sueños cumplidos. Preparé esta pequeña página para sacarte una sonrisa y recordarte lo especial que eres. ♡</p></div></article>
+      <article class="sorpresa-card"><div class="sorpresa-emoji" aria-hidden="true"><img src="fotos/regalo-pompompurin.png" alt=""></div><p class="label">Una sorpresa</p><h3>Tu regalito</h3><p>¿Qué habrá dentro de esta cajita?</p><button class="chip boton" id="abrir-regalo" type="button" aria-expanded="false" aria-controls="regalo-contenido">Abrir regalo ♡</button><div class="revelacion" id="regalo-contenido" hidden><p>¡Sorpresa! Tu regalo viene acompañado de muchos abrazos, cariño y un deseo enorme de verte feliz.</p></div></article>
+      <article class="sorpresa-card"><div class="sorpresa-emoji" aria-hidden="true"><img src="fotos/pastel-pompompurin.png" alt=""></div><p class="label">Pide un deseo</p><h3>Tu pastel de cumpleaños</h3><div class="pastel" aria-label="Pastel con tres velitas encendidas"><div class="velas"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div><div class="capa-arriba"></div><div class="pastel-cuerpo">♡ Cami ♡</div><div class="plato"></div></div><button class="chip boton" id="soplar-velas" type="button">¡Soplar las velitas!</button><p class="revelacion deseo" id="deseo" hidden>Que todos tus deseos se hagan realidad. ¡Feliz cumpleaños! ✨</p></article>
+    </div>
+  </section>
+  <section class="rev dedicatoria"><p class="label">Un último mensajito</p><h2>Pequeñas cosas que quiero decirte...</h2><p>Gracias por ser parte de tantos momentos bonitos. Ojalá hoy recibas todo el cariño que mereces y que nunca te falten motivos para sonreír. ♡</p><span class="huellita" aria-hidden="true">🐾</span></section>
+
+  <section class="rev cancion" id="cancion" hidden>
+    <div class="section-head"><p class="label">Para escuchar juntas</p><h2>Nuestra canción</h2><p>Dale play y deja que suene ♡</p></div>
+    <div class="cancion-marco" id="cancion-player"></div>
+  </section>
+
   <!-- 2. Contador de días juntos (se oculta solo si no hay fecha) -->
-  <section class="counter" id="contador" hidden>
+  <section class="rev counter" id="contador" hidden>
     <div class="row">
       <strong id="dias">0</strong>
       <p>días juntos, y contando.</p>
@@ -63,7 +89,7 @@
   <div class="divisor" aria-hidden="true"></div>
 
   <!-- 3. Las 99 razones -->
-  <section id="razones">
+  <section class="rev" id="razones">
     <div class="section-head">
       <p class="label">Razones</p>
       <h2>99 razones por las que te quiero</h2>
@@ -81,7 +107,7 @@
   </section>
 
   <!-- 4. Fotos (se muestra solo si agregas fotos en app.js) -->
-  <section id="momentos" hidden>
+  <section class="rev" id="momentos" hidden>
     <div class="section-head">
       <p class="label">Nuestros momentos</p>
       <h2>Lo que ya vivimos</h2>
@@ -92,7 +118,7 @@
   <div class="divisor" aria-hidden="true"></div>
 
   <!-- 5. Invitación -->
-  <section class="invite" id="invitacion">
+  <section class="rev invite" id="invitacion">
     <p class="label">Invitación privada</p>
     <h2>Amor, estás invitada a <span>un día solo para ti</span></h2>
     <p class="small" id="inv-sub">Es sorpresa. Lo único que tienes que hacer es decir que sí.</p>

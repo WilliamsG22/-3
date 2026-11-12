@@ -8,9 +8,25 @@
 var CONFIG = {
   nombre: "Cami",
 
+  /* MÚSICA: 3 formas (se pueden usar juntas).
+     1) Archivo mp3 propio: guardo el archivo en la carpeta "musica" y escribo la ruta. Suena con el botón Música.
+        Ejemplo: musica: "musica/cancion.mp3"   (si queda vacío, suena la cajita musical de siempre)
+     2) Spotify: pego el link de una canción o playlist. Ejemplo: "https://open.spotify.com/track/xxxx"
+     3) YouTube: pego el link del video. Ejemplo: "https://www.youtube.com/watch?v=xxxx"
+     Spotify y YouTube aparecen en una sección "Nuestra canción" con su reproductor. */
+  musica: "",
+  spotify: "",
+  youtube: "",
+
   /* Imagen de la portada: va al centro, arriba del título. Ejemplo: "fotos/portada.jpg"
      Si la dejo vacía, se ve el pudín dibujado */
-  imagenPortada: "ZZZ.png",
+  imagenPortada: "fotos/portada.png",
+
+  /* GIFs a los lados de la página (solo se ven en pantallas de más de 900px de ancho).
+     Para cambiar uno: lo guardo en la carpeta "fotos" y cambio la ruta.
+     Si dejo la ruta vacía (""), ese lado no se muestra */
+  gifIzquierda: "fotos/sanrio-pom.gif",
+  gifDerecha: "fotos/sanrio-pom-pom-purin.gif",
 
   /* Fecha en que empezamos, en formato AAAA-MM-DD */
   desde: "2025-12-07",
@@ -159,11 +175,27 @@ var CONFIG = {
   /* Si la persona pidió menos animaciones en su celular, las respeto */
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Transición suave: cada sección aparece al llegar a ella (si el navegador no lo soporta, todo se ve igual) */
+  var revs = document.querySelectorAll(".rev");
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    var vigia = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visto"); vigia.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revs.forEach(function (el) { vigia.observe(el); });
+  }
+
   /* Primero relleno los textos simples con lo que puse en CONFIG */
   $("nombre").textContent = CONFIG.nombre;
   $("d-fecha").textContent = CONFIG.fecha;
   $("d-hora").textContent = CONFIG.hora;
   $("d-lugar").textContent = CONFIG.lugar;
+
+  /* --- GIFs laterales: muestro cada lado solo si hay ruta en CONFIG --- */
+  [["gif-izq", CONFIG.gifIzquierda], ["gif-der", CONFIG.gifDerecha]].forEach(function (par) {
+    var caja = $(par[0]), img = $(par[0] + "-img");
+    if (caja && img && par[1]) { img.src = par[1]; caja.hidden = false; }
+  });
 
   /* --- Imagen de la portada: si puse una, la muestro y escondo el pudín dibujado --- */
   if (CONFIG.imagenPortada) {
@@ -261,7 +293,10 @@ var CONFIG = {
   var SVG_PUDIN = '<svg viewBox="0 0 160 170"><ellipse cx="80" cy="152" rx="70" ry="13" fill="#e9b57f"/><ellipse cx="80" cy="148" rx="64" ry="10" fill="#fffdf4"/><path d="M32 144 L44 70 Q80 54 116 70 L128 144 Q80 156 32 144Z" fill="#ffe08a"/><path d="M44 70 Q80 54 116 70 Q118 82 108 84 Q104 98 96 86 Q88 80 80 90 Q76 100 68 86 Q58 92 52 84 Q42 84 44 70Z" fill="#a85a22"/><ellipse cx="80" cy="68" rx="37" ry="10" fill="#c27a3a"/><circle cx="80" cy="50" r="11" fill="#d94f5f"/></svg>';
   var SVG_ESTRELLA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg>';
   var SVG_HUELLA = '<svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="26" cy="15" r="6"/><circle cx="38" cy="15" r="6"/><circle cx="50" cy="26" r="6"/></svg>';
-  var formas = [["f-pudin", SVG_PUDIN], ["f-estrella", SVG_ESTRELLA], ["f-huella", SVG_HUELLA],
+  var SVG_CORAZON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15.5 2 12.5 2 8.800A5 5 0 0 1 12 7a5 5 0 0 1 10 1.800c0 3.7-3 6.7-10 12.200z"/></svg>';
+  var SVG_FLOR = '<svg viewBox="0 0 40 40" fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/><circle cx="20" cy="20" r="6" fill="#FFE8A3"/></svg>';
+  var SVG_BRILLO = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>';
+  var formas = [["f-corazon", SVG_CORAZON], ["f-flor", SVG_FLOR], ["f-brillo", SVG_BRILLO], ["f-pudin", SVG_PUDIN], ["f-estrella", SVG_ESTRELLA], ["f-huella", SVG_HUELLA],
                 ["f-estrella", SVG_ESTRELLA], ["f-pudin", SVG_PUDIN], ["f-huella", SVG_HUELLA]];
   function ponerFlotante(el, clase) {
     el.className = "flota " + clase;
@@ -271,7 +306,7 @@ var CONFIG = {
     el.style.animationDuration = (5 + Math.random() * 4) + "s";
     $("fondo").appendChild(el);
   }
-  for (var k = 0; k < 14; k++) {
+  for (var k = 0; k < 20; k++) {
     var forma = formas[k % formas.length];
     var caja = document.createElement("div");
     caja.innerHTML = forma[1];
@@ -330,7 +365,7 @@ var CONFIG = {
   addEventListener("resize", ajustar);
   ajustar();
   function lanzar() {
-    var pal = ["#ffe08a", "#ffc4cf", "#e9b57f", "#a85a22", "#fffdf4"];
+    var pal = ["#FFE8A3", "#FFC4D2", "#A85A26", "#FFFCF3", "#633B25", "#F6A9BD"];
     for (var i = 0; i < 140; i++) {
       piezas.push({
         x: innerWidth / 2, y: innerHeight * 0.6,
@@ -362,6 +397,43 @@ var CONFIG = {
     $("inv-sub").textContent = "Confirmado. Anótalo en tu calendario.";
     if (!reduce) { lanzar(); }
   });
+
+
+  /* --- Sorpresas: carta y regalo se despliegan al tocarlos --- */
+  function alternarRevelacion(botonId, contenidoId, textoAbierto, textoCerrado) {
+    var boton = $(botonId), contenido = $(contenidoId);
+    boton.addEventListener("click", function () {
+      var abrir = contenido.hidden; contenido.hidden = !abrir;
+      boton.setAttribute("aria-expanded", abrir ? "true" : "false");
+      boton.textContent = abrir ? textoAbierto : textoCerrado;
+      if (abrir && !reduce) { lanzar(); }
+    });
+  }
+  alternarRevelacion("abrir-carta", "carta-contenido", "Cerrar carta ♡", "Abrir carta ♡");
+  alternarRevelacion("abrir-regalo", "regalo-contenido", "Cerrar regalo ♡", "Abrir regalo ♡");
+  $("soplar-velas").addEventListener("click", function () {
+    var pastel = document.querySelector(".pastel"); pastel.classList.add("apagado");
+    pastel.setAttribute("aria-label", "Pastel con las velitas apagadas");
+    $("deseo").hidden = false; $("soplar-velas").textContent = "¡Deseo pedido! ♡";
+    $("soplar-velas").disabled = true; if (!reduce) { lanzar(); }
+  });
+
+  /* --- Reproductor de Spotify / YouTube (solo aparece si puse un link en CONFIG) --- */
+  var embed = "";
+  var sp = /open\.spotify\.com\/(track|playlist|album|episode)\/([A-Za-z0-9]+)/.exec(CONFIG.spotify || "");
+  var yt = /(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/.exec(CONFIG.youtube || "");
+  if (sp) { embed = "https://open.spotify.com/embed/" + sp[1] + "/" + sp[2] + "?theme=0"; }
+  else if (yt) { embed = "https://www.youtube.com/embed/" + yt[1]; }
+  if (embed) {
+    var fr = document.createElement("iframe");
+    fr.src = embed;
+    fr.title = "Reproductor de música";
+    fr.loading = "lazy";
+    fr.allow = "autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture";
+    fr.className = sp ? "reproductor spotify" : "reproductor youtube";
+    $("cancion-player").appendChild(fr);
+    $("cancion").hidden = false;
+  }
 
   /* --- Cajita musical --- */
   /* Uso la Web Audio API: genero los sonidos con código, sin archivo de música.
@@ -396,7 +468,20 @@ var CONFIG = {
     btn.setAttribute("aria-label", sonando ? "Pausar música" : "Tocar música");
     $("music-txt").textContent = sonando ? "Pausar" : "Música";
   }
+  var audio = null;
+  if (CONFIG.musica) {
+    audio = new Audio(CONFIG.musica);
+    audio.loop = true;
+    audio.addEventListener("error", function () { audio = null; });   /* si la ruta está mal, uso la cajita */
+  }
   btn.addEventListener("click", function () {
+    if (audio) {
+      if (audio.paused) {
+        audio.play().then(function () { sonando = true; actualizarBoton(); })
+          .catch(function () { audio = null; btn.click(); });
+      } else { audio.pause(); sonando = false; actualizarBoton(); }
+      return;
+    }
     try {
       if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); }
       if (ctx.state === "suspended") { ctx.resume(); }
