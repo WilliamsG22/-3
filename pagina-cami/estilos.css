@@ -160,11 +160,15 @@ p { margin: 0; }
 .dedicatoria h2 { max-width: 20ch; }
 .dedicatoria > p:not(.label) { max-width: 50ch; line-height: 1.8; color: var(--ink-soft); }
 .huellita { font-size: 32px; display: inline-block; animation: float 3s ease-in-out infinite; }
+.dedicatoria-dibujo { width: clamp(150px, 34vw, 220px); height: auto; display: block; margin: 10px auto 0; animation: float 3s ease-in-out infinite; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .15s ease; }
+.dedicatoria-dibujo:active { transform: scale(.94); }
 
 /* ---------- CONTADOR ---------- */
 .counter { align-self: center; width: min(100%, 560px); text-align: center; background: linear-gradient(145deg, var(--mantequilla), #fff3c4); border: 2.5px solid var(--cafe); }
-.counter .row { display: flex; flex-direction: column; align-items: center; }
-.counter strong { font-family: var(--f-display); font-size: clamp(64px, 17vw, 104px); line-height: 1; color: var(--cafe); font-variant-numeric: tabular-nums; text-shadow: 3px 3px 0 var(--blanco); }
+.counter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 3vw, 24px); align-items: end; margin-bottom: 10px; }
+.counter-unit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.counter strong { font-family: var(--f-display); font-size: clamp(42px, 11vw, 76px); line-height: 1; color: var(--cafe); font-variant-numeric: tabular-nums; text-shadow: 3px 3px 0 var(--blanco); }
+.counter-unit span { font-family: var(--f-display); font-size: clamp(14px, 3vw, 18px); font-weight: 700; color: var(--cafe); text-transform: lowercase; opacity: .85; }
 .counter p { font-family: var(--f-mano); font-size: 28px; color: var(--caramelo); }
 .counter[hidden] { display: none; }
 
@@ -734,15 +738,26 @@ body.modo-disco.en-ritmo .neon-nota {
   filter: brightness(calc(1 + var(--beat, 0) * .55));
 }
 
-/* ---------- CURSORES (el ratón dentro de la página) ----------
-   Para cambiarlos: guardo mi imagen (PNG de 32x32) en fotos/cursores y cambio el nombre aquí.
-   Los dos números (16 16) son el punto exacto donde hace clic el ratón. */
-html, body { cursor: url("fotos/cursores/cursor-pompompurin.png") 16 2, auto; }
-body.modo-disco { cursor: url("fotos/cursores/cursor-pompompurin-fiesta.png") 16 16, auto; }
-
-:is(a, button, summary, label, .boton, .chip, .btn, .music, [role="button"]):not(:disabled) {
-  cursor: url("fotos/cursores/cursor-pompompurin-corazon.png") 16 16, pointer;
+/* ---------- CURSORES (el ratón dentro de la página) ---------- */
+html, body {
+  cursor: url("fotos/cursores/cursor-pompompurin.png") 16 4, auto;
 }
+
+/* En la página de fiesta (playlist.html) usa el cursor de fiesta por defecto */
+body.modo-disco {
+  cursor: url("fotos/cursores/cursor-pompompurin-fiesta.png") 16 16, auto;
+}
+
+/* Cursor de corazón en TODOS los elementos clicables (incluye el dibujo y los controles de música) */
+:is(a, button, summary, label, input[type="range"], .boton, .chip, .btn, .music, .pl-btn, .pl-item, .dedicatoria-dibujo, [role="button"]):not(:disabled) {
+  cursor: url("fotos/cursores/cursor-pompompurin-corazon.png") 16 16, pointer !important;
+}
+
+/* Efecto extra: al mantener presionado el clic en cualquier parte, aparece el cursor de corazón */
+html:active, body:active {
+  cursor: url("fotos/cursores/cursor-pompompurin-corazon.png") 16 16, auto !important;
+}
+
 .chispa-click {
   position: fixed; pointer-events: none; z-index: 26; font-size: 14px; line-height: 1;
   user-select: none; transform: translate(-50%, -50%);

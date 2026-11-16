@@ -71,14 +71,25 @@
       <article class="sorpresa-card"><div class="sorpresa-emoji" aria-hidden="true"><img src="fotos/logos/pastel-pompompurin.png" alt=""></div><p class="label">Pide un deseo</p><h3>Tu pastel de cumpleaños</h3><div class="pastel" aria-label="Pastel con tres velitas encendidas"><div class="velas"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div><div class="capa-arriba"></div><div class="pastel-cuerpo">♡ Cami ♡</div><div class="plato"></div></div><button class="chip boton" id="soplar-velas" type="button">¡Soplar las velitas!</button><p class="revelacion deseo" id="deseo" hidden>Que todos tus deseos se hagan realidad. ¡Feliz cumpleaños! ✨</p></article>
     </div>
   </section>
-  <section class="rev dedicatoria"><p class="label">Un último mensajito</p><h2>Pequeñas cosas que quiero decirte...</h2><p>Gracias por ser parte de tantos momentos bonitos. Ojalá hoy recibas todo el cariño que mereces y que nunca te falten motivos para sonreír. ♡</p><span class="huellita" aria-hidden="true">🐾</span></section>
+  <section class="rev dedicatoria"><p class="label">Un último mensajito</p><h2>Pequeñas cosas que quiero decirte...</h2><p>Gracias por ser parte de tantos momentos bonitos. Ojalá hoy recibas todo el cariño que mereces y que nunca te falten motivos para sonreír. ♡</p><img class="dedicatoria-dibujo" id="dedicatoria-dibujo" src="fotos/dibujo-pareja.webp" alt="Dibujo nuestro" title="Toca para cambiar el color de pelo ♡"></section>
 
-  <!-- 2. Contador de días juntos (se oculta solo si no hay fecha) -->
+  <!-- 2. Contador de tiempo juntos (se oculta solo si no hay fecha) -->
   <section class="rev counter" id="contador" hidden>
-    <div class="row">
-      <strong id="dias">0</strong>
-      <p>días juntos, y contando.</p>
+    <div class="counter-grid">
+      <div class="counter-unit">
+        <strong id="anios">0</strong>
+        <span id="lbl-anios">años</span>
+      </div>
+      <div class="counter-unit">
+        <strong id="meses">0</strong>
+        <span id="lbl-meses">meses</span>
+      </div>
+      <div class="counter-unit">
+        <strong id="dias">0</strong>
+        <span id="lbl-dias">días</span>
+      </div>
     </div>
+    <p>juntos, y contando.</p>
   </section>
 
   <div class="divisor" aria-hidden="true"></div>

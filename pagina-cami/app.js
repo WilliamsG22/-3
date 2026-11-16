@@ -15,15 +15,21 @@ var CONFIG = {
      2) Spotify: pego el link de una playlist o canción. Ejemplo: "https://open.spotify.com/playlist/xxxx"
      3) YouTube: pego el link de un video o playlist. Ejemplo: "https://www.youtube.com/playlist?list=xxxx" */
   playlist: [
-    { titulo: "Sweet Thing", artista: "Yazoo", src: "musica/sweet-thing.mp3" }
+    { titulo: "Virtual Diva", artista: "Don Omar", src: "musica/virtual-diva.mp3" },
+    { titulo: "One Dance (Latin Remix)", artista: "DJ Lobo, Ozuna, Ñengo Flow, Zion & Lennox", src: "musica/one-dance-remix.mp3" },
+    { titulo: "Y Si Peleamos", artista: "Easykid ft. Kali Uchis", src: "musica/y-si-peleamos.mp3" },
+    { titulo: "Me Gustas Tanto", artista: "Miranda!", src: "musica/me-gustas-tanto.mp3" },
+    { titulo: "Sweet Thing", artista: "", src: "musica/sweet-thing.mp3" }
   ],
-  musica: "musica/sweet-thing.mp3",
+  musica: "musica/virtual-diva.mp3",
   spotify: "",
   youtube: "",
 
   /* Pista de baile (videos en playlist.html): pon tus .mp4 en la carpeta "videos" y anótalos aquí.
      Ejemplo: { titulo: "Nuestro baile", src: "videos/baile1.mp4" } (también acepta links de YouTube) */
-  videosBaile: [],
+  videosBaile: [
+    { titulo: "Nuestro baile", src: "videos/nuestro-baile.mp4" }
+  ],
 
   /* Imagen de la portada: va al centro, arriba del título. Ejemplo: "fotos/portada.jpg"
      Si la dejo vacía, se ve el pudín dibujado */
@@ -48,7 +54,7 @@ var CONFIG = {
   segundosPorGif: 7,
 
   /* Fecha en que empezamos, en formato AAAA-MM-DD */
-  desde: "2025-12-07",
+  desde: "2024-12-07",
 
   /* Datos de la invitación. Cuando se sepa, los cambio aquí */
   fecha: "Pronto",    /* ejemplo: "Sábado 21 de noviembre" */
@@ -262,15 +268,52 @@ var CONFIG = {
 
   }
 
-  /* --- Contador de días --- */
-  /* Resto la fecha de hoy menos la fecha de inicio. Un día tiene 86400000 milisegundos */
+  /* --- Contador de años, meses y días --- */
   var inicio = new Date(CONFIG.desde + "T00:00:00");
-  if (!isNaN(inicio) && $("dias") && $("contador")) {
+  if (!isNaN(inicio) && $("anios") && $("meses") && $("dias") && $("contador")) {
     var hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
-    var dias = Math.max(0, Math.round((hoy - inicio) / 86400000));
-    $("dias").textContent = dias.toLocaleString("es-CL");
+    var anios = 0, meses = 0, dias = 0;
+    if (hoy > inicio) {
+      anios = hoy.getFullYear() - inicio.getFullYear();
+      meses = hoy.getMonth() - inicio.getMonth();
+      dias = hoy.getDate() - inicio.getDate();
+      if (dias < 0) {
+        meses--;
+        var diasMesAnterior = new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate();
+        dias += diasMesAnterior;
+      }
+      if (meses < 0) {
+        anios--;
+        meses += 12;
+      }
+    }
+    $("anios").textContent = anios;
+    $("meses").textContent = meses;
+    $("dias").textContent = dias;
+    if ($("lbl-anios")) $("lbl-anios").textContent = anios === 1 ? "año" : "años";
+    if ($("lbl-meses")) $("lbl-meses").textContent = meses === 1 ? "mes" : "meses";
+    if ($("lbl-dias")) $("lbl-dias").textContent = dias === 1 ? "día" : "días";
     $("contador").hidden = false;
+  }
+
+  /* --- Cambiar color de pelo del dibujo al hacer click --- */
+  var dibujo = $("dedicatoria-dibujo");
+  if (dibujo) {
+    var pelos = [
+      "fotos/dibujo-pareja.webp",
+      "fotos/dibujo-pareja-rosa.webp",
+      "fotos/dibujo-pareja-morado.webp",
+      "fotos/dibujo-pareja-rojo.webp",
+      "fotos/dibujo-pareja-rubio.webp",
+      "fotos/dibujo-pareja-menta.webp"
+    ];
+    pelos.slice(1).forEach(function (src) { var im = new Image(); im.src = src; });
+    var peloIdx = 0;
+    dibujo.addEventListener("click", function () {
+      peloIdx = (peloIdx + 1) % pelos.length;
+      dibujo.src = pelos[peloIdx];
+    });
   }
 
   /* --- Las 99 razones --- */
