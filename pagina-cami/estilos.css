@@ -738,6 +738,159 @@ body.modo-disco.en-ritmo .neon-nota {
   filter: brightness(calc(1 + var(--beat, 0) * .55));
 }
 
+
+/* ---------- BOTONES DE PARTY SINCRONIZADOS + REACCIONES AL RITMO ---------- */
+body.modo-disco .party-nav {
+  gap: 14px;
+  margin-bottom: 6px;
+}
+body.modo-disco .party-nav .chip {
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(135deg, rgba(46, 20, 82, .94), rgba(22, 10, 44, .96));
+  color: #FFE8A3;
+  border: 2px solid #FFE8A3;
+  box-shadow: 0 4px 0 #0d051a, 0 0 16px rgba(255, 196, 210, .28);
+  text-shadow: 0 0 10px rgba(255, 232, 163, .45);
+  transition: transform .12s ease, box-shadow .15s ease, border-color .2s ease, filter .18s ease;
+}
+body.modo-disco .party-nav a.boton {
+  background: linear-gradient(135deg, rgba(34, 24, 78, .94), rgba(18, 12, 46, .96));
+  border-color: #72f5ff;
+  color: #dffcff;
+  box-shadow: 0 4px 0 #0d051a, 0 0 16px rgba(84, 245, 255, .32);
+  text-shadow: 0 0 10px rgba(84, 245, 255, .5);
+}
+body.modo-disco .party-nav a.boton:hover {
+  border-color: #FFE8A3;
+  color: #FFE8A3;
+  box-shadow: 0 6px 0 #0d051a, 0 0 24px rgba(84, 245, 255, .55);
+}
+body.modo-disco .party-nav .party-confetti-btn {
+  background: linear-gradient(135deg, rgba(84, 24, 110, .95), rgba(38, 14, 68, .96));
+  border-color: #ff6be6;
+  color: #FFE8A3;
+  box-shadow: 0 4px 0 #0d051a, 0 0 18px rgba(255, 107, 230, .4);
+}
+body.modo-disco .party-nav .party-confetti-btn:hover {
+  border-color: #FFE8A3;
+  box-shadow: 0 6px 0 #0d051a, 0 0 26px rgba(255, 107, 230, .65);
+}
+body.modo-disco.en-ritmo .party-nav .chip {
+  transform: scale(calc(1 + var(--beat, 0) * .045));
+}
+body.modo-disco.en-ritmo .party-nav a.boton {
+  box-shadow: 0 4px 0 #0d051a, 0 0 calc(14px + var(--beat, 0) * 18px) rgba(84, 245, 255, .62);
+}
+body.modo-disco.en-ritmo .party-nav .party-confetti-btn {
+  box-shadow: 0 4px 0 #0d051a, 0 0 calc(16px + var(--beat, 0) * 22px) rgba(255, 107, 230, .72);
+}
+body.modo-disco .party-nav .party-confetti-btn.boom-disparo::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2.5px solid #FFE8A3;
+  box-shadow: 0 0 18px #ff6be6, inset 0 0 12px #54f5ff;
+  pointer-events: none;
+  animation: onda-confeti .55s cubic-bezier(.16, .84, .32, 1) forwards;
+}
+@keyframes onda-confeti {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+/* Letrero luminoso recorriendo la canción activa */
+body.modo-disco .pl-item.activa {
+  position: relative;
+  overflow: hidden;
+  border-color: #FFE8A3;
+  box-shadow: 0 3px 0 #0d051a, 0 0 calc(12px + var(--beat, 0) * 14px) rgba(255, 107, 230, .45);
+}
+body.modo-disco .pl-item.activa::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  left: -50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 232, 163, .22), rgba(84, 245, 255, .18), transparent);
+  pointer-events: none;
+  animation: brillo-cancion 2.8s ease-in-out infinite;
+}
+@keyframes brillo-cancion {
+  0% { left: -50%; }
+  100% { left: 120%; }
+}
+
+/* Monitos y pista reaccionando de verdad al compás */
+body.modo-disco.en-ritmo .pista-escenario {
+  border-color: #FFE8A3;
+  box-shadow:
+    inset 0 0 calc(26px + var(--beat, 0) * 24px) rgba(255, 107, 230, .45),
+    0 0 calc(22px + var(--beat, 0) * 28px) rgba(84, 245, 255, .52),
+    0 12px 32px rgba(0, 0, 0, .6);
+}
+body.modo-disco.en-ritmo .bailarin-solo {
+  transform:
+    translateY(calc(var(--beat, 0) * -13px))
+    rotate(calc(var(--sway, 0) * 4.5deg))
+    scale(calc(1 + var(--beat, 0) * .045));
+  filter:
+    drop-shadow(0 12px 16px rgba(0, 0, 0, .65))
+    drop-shadow(0 0 calc(14px + var(--beat, 0) * 18px) rgba(255, 133, 216, .65));
+}
+body.modo-disco.en-ritmo .disco-apoyado-izq {
+  transform:
+    rotate(calc(-5deg - var(--sway, 0) * 5deg))
+    translateY(calc(var(--beat, 0) * -11px))
+    scale(calc(1 + var(--beat, 0) * .04));
+  filter:
+    drop-shadow(0 14px 22px rgba(0, 0, 0, .6))
+    drop-shadow(0 0 calc(14px + var(--beat, 0) * 16px) rgba(84, 245, 255, .6));
+}
+body.modo-disco.en-ritmo .disco-apoyado {
+  transform:
+    rotate(calc(6deg + var(--sway, 0) * 5deg))
+    translateY(calc(var(--beat, 0) * -11px))
+    scale(calc(1 + var(--beat, 0) * .04));
+  filter:
+    drop-shadow(0 14px 22px rgba(0, 0, 0, .6))
+    drop-shadow(0 0 calc(14px + var(--beat, 0) * 16px) rgba(255, 133, 216, .6));
+}
+body.modo-disco.en-ritmo .pista-gatito-naranja {
+  transform:
+    translateY(calc(var(--beat, 0) * -9px))
+    rotate(calc(var(--sway, 0) * -4deg))
+    scale(calc(1 + var(--beat, 0) * .04));
+  filter:
+    drop-shadow(0 8px 14px rgba(0, 0, 0, .6))
+    drop-shadow(0 0 calc(12px + var(--beat, 0) * 14px) rgba(255, 224, 138, .58));
+}
+body.modo-disco.en-ritmo .gatitos-fila-final .gatitos-final:first-child {
+  transform:
+    translateY(calc(var(--beat, 0) * -10px))
+    rotate(calc(var(--sway, 0) * 3.5deg))
+    scale(calc(1 + var(--beat, 0) * .035));
+}
+body.modo-disco.en-ritmo .gatitos-fila-final .gatitos-final:last-child {
+  transform:
+    translateY(calc(var(--beat, 0) * -10px))
+    rotate(calc(var(--sway, 0) * -3.5deg))
+    scale(calc(1 + var(--beat, 0) * .035));
+}
+body.modo-disco.en-ritmo .bola-disco {
+  transform: rotate(calc(var(--sway, 0) * 7deg)) scale(calc(1 + var(--beat, 0) * .14));
+  filter: drop-shadow(0 0 calc(16px + var(--beat, 0) * 22px) rgba(255, 224, 138, .92));
+}
+body.modo-disco.en-ritmo .neon-nota {
+  filter: brightness(calc(1 + var(--beat-high, 0) * .75));
+}
+.chispa-click.disco-nota {
+  font-size: 16px;
+  text-shadow: 0 0 10px currentColor;
+}
+
 /* ---------- CURSORES (el ratón dentro de la página) ---------- */
 html, body {
   cursor: url("fotos/cursores/cursor-pompompurin.png") 16 4, auto;
@@ -766,4 +919,376 @@ html:active, body:active {
 @keyframes chispa-click {
   from { opacity: 1; transform: translate(-50%, -50%) scale(.7); }
   to { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -24px))) scale(1.25) rotate(var(--rot, 20deg)); }
+}
+
+
+/* ---------- ESCENARIO AGRANDADO + LADOS SUPERIORES LLENOS ---------- */
+body.modo-disco .party-wrap {
+  width: min(100%, 1180px);
+  gap: clamp(28px, 4vw, 44px);
+}
+body.modo-disco .disco-stage {
+  width: min(100%, 960px);
+  align-self: center;
+}
+
+/* Esquinas superiores de la tarjeta disco (#playlist) */
+.disco-arriba-izq {
+  position: absolute;
+  left: -46px;
+  top: -22px;
+  width: 175px;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .58)) drop-shadow(0 0 14px rgba(120, 255, 178, .35));
+  transition: transform .08s linear;
+}
+.disco-arriba-der {
+  position: absolute;
+  right: -44px;
+  top: -20px;
+  width: 172px;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .58)) drop-shadow(0 0 14px rgba(255, 196, 210, .4));
+  transition: transform .08s linear;
+}
+body.modo-disco.en-ritmo .disco-arriba-izq {
+  transform: rotate(calc(-6deg + var(--sway, 0) * 4.5deg)) translateY(calc(var(--beat, 0) * -9px)) scale(calc(1 + var(--beat, 0) * .04));
+}
+body.modo-disco.en-ritmo .disco-arriba-der {
+  transform: rotate(calc(6deg - var(--sway, 0) * 4.5deg)) translateY(calc(var(--beat, 0) * -9px)) scale(calc(1 + var(--beat, 0) * .04));
+}
+
+/* Márgenes exteriores superiores en pantallas anchas */
+.party-margen-izq,
+.party-margen-der {
+  display: none;
+}
+@media (min-width: 1320px) {
+  .party-margen-izq,
+  .party-margen-der {
+    display: block;
+    position: fixed;
+    top: 96px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .party-margen-izq { left: max(10px, calc(50% - 710px)); }
+  .party-margen-der { right: max(10px, calc(50% - 710px)); }
+  .party-margen-img {
+    display: block;
+    width: 185px;
+    height: auto;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .55)) drop-shadow(0 0 16px rgba(255, 224, 138, .3));
+  }
+  .margen-pom { transform: rotate(-4deg); }
+  .margen-trio { width: 195px; transform: rotate(4deg); }
+  body.modo-disco.en-ritmo .margen-pom {
+    transform: rotate(calc(-4deg + var(--sway, 0) * 4deg)) translateY(calc(var(--beat, 0) * -10px));
+  }
+  body.modo-disco.en-ritmo .margen-trio {
+    transform: rotate(calc(4deg - var(--sway, 0) * 4deg)) translateY(calc(var(--beat, 0) * -10px));
+  }
+}
+
+/* Escenario principal agrandado */
+.pista-sola.pista-grande {
+  width: min(100%, 1160px);
+  align-self: center;
+  margin-bottom: 26px;
+}
+.pista-grande .pista-escenario {
+  min-height: clamp(500px, 54vw, 630px);
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 32px) 22px;
+  border-radius: 28px;
+}
+
+/* Centro: Pompompurin */
+.pista-grande .bailarin-solo {
+  width: min(335px, 33%);
+  z-index: 3;
+  margin-bottom: 4px;
+}
+
+/* Fila trasera sobre la pista (izquierda y derecha) */
+.pista-gatitos-pareja {
+  position: absolute;
+  left: clamp(14px, 2.2vw, 28px);
+  bottom: 54px;
+  width: min(195px, 18.5%);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .65)) drop-shadow(0 0 14px rgba(255, 196, 210, .42));
+}
+.pista-gatitos-minecraft {
+  position: absolute;
+  right: clamp(165px, 16.5%, 210px);
+  bottom: 24px;
+  width: min(255px, 23%);
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .65)) drop-shadow(0 0 14px rgba(84, 245, 255, .42));
+}
+
+/* Fila delantera sobre el escenario (sin tapar ni flotar abajo) */
+.pista-grande .pista-gatito-naranja {
+  left: clamp(10px, 1.5vw, 22px);
+  bottom: 0;
+  width: min(142px, 13.5%);
+  z-index: 4;
+}
+.pista-gatitos-sincro {
+  position: absolute;
+  left: clamp(150px, 15.5%, 195px);
+  bottom: -14px;
+  width: min(215px, 19.5%);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .68)) drop-shadow(0 0 14px rgba(255, 224, 138, .42));
+}
+.pista-gatito-maracas {
+  position: absolute;
+  right: clamp(12px, 2vw, 26px);
+  bottom: 8px;
+  width: min(182px, 17%);
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .65)) drop-shadow(0 0 14px rgba(84, 245, 255, .45));
+}
+
+/* Todos bailando al ritmo del bajo */
+body.modo-disco.en-ritmo .pista-gatitos-pareja {
+  transform:
+    translateY(calc(var(--beat, 0) * -10px))
+    rotate(calc(var(--sway, 0) * 3.5deg))
+    scale(calc(1 + var(--beat, 0) * .04));
+}
+body.modo-disco.en-ritmo .pista-gatitos-minecraft {
+  transform:
+    translateY(calc(var(--beat, 0) * -11px))
+    rotate(calc(var(--sway, 0) * -3deg))
+    scale(calc(1 + var(--beat, 0) * .04));
+}
+body.modo-disco.en-ritmo .pista-gatitos-sincro {
+  transform:
+    translateY(calc(var(--beat, 0) * -10px))
+    rotate(calc(var(--sway, 0) * -3.5deg))
+    scale(calc(1 + var(--beat, 0) * .038));
+}
+body.modo-disco.en-ritmo .pista-gatito-maracas {
+  transform:
+    translateY(calc(var(--beat, 0) * -11px))
+    rotate(calc(var(--sway, 0) * -4.5deg))
+    scale(calc(1 + var(--beat, 0) * .045));
+}
+
+@media (max-width: 1020px) {
+  .disco-arriba-izq { left: -14px; top: -18px; width: 125px; }
+  .disco-arriba-der { right: -14px; top: -18px; width: 125px; }
+}
+@media (max-width: 720px) {
+  .disco-arriba-izq, .disco-arriba-der { width: 92px; top: -12px; }
+  .pista-grande .pista-escenario { min-height: 410px; }
+  .pista-grande .bailarin-solo { width: 42%; }
+  .pista-gatitos-pareja { width: 24%; left: 6px; bottom: 44px; }
+  .pista-gatitos-minecraft { width: 29%; right: 18%; bottom: 18px; }
+  .pista-grande .pista-gatito-naranja { width: 18%; left: 4px; bottom: 0; }
+  .pista-gatitos-sincro { width: 24%; left: 21%; bottom: -10px; }
+  .pista-gatito-maracas { width: 22%; right: 6px; bottom: 6px; }
+}
+
+
+/* ============================================================
+   AJUSTES V4: SIN BORDES CUADRADOS LUMINOSOS + NUEVO VIDEO + PROPORCIONES
+   ============================================================ */
+
+/* Eliminar el halo/recuadro rectangular de drop-shadow en todos los WebP/PNG animados */
+.gatitos-final,
+.pista-gatito-naranja,
+.pista-gatitos-trio,
+.bailarin-solo,
+.disco-apoyado-izq,
+.disco-apoyado,
+.disco-arriba-izq,
+.disco-arriba-der,
+.party-margen-img,
+.pista-gatitos-pareja,
+.pista-gatitos-minecraft,
+.pista-gatitos-sincro,
+.pista-gatitos-grabando,
+.pista-gatito-maracas {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: brightness(1.05) saturate(1.08) !important;
+}
+
+/* Brillo interno al ritmo de la música sin marcar el rectángulo del archivo */
+body.modo-disco.en-ritmo .gatitos-final,
+body.modo-disco.en-ritmo .pista-gatito-naranja,
+body.modo-disco.en-ritmo .bailarin-solo,
+body.modo-disco.en-ritmo .disco-apoyado-izq,
+body.modo-disco.en-ritmo .disco-apoyado,
+body.modo-disco.en-ritmo .disco-arriba-izq,
+body.modo-disco.en-ritmo .disco-arriba-der,
+body.modo-disco.en-ritmo .party-margen-img,
+body.modo-disco.en-ritmo .pista-gatitos-pareja,
+body.modo-disco.en-ritmo .pista-gatitos-minecraft,
+body.modo-disco.en-ritmo .pista-gatitos-sincro,
+body.modo-disco.en-ritmo .pista-gatitos-grabando,
+body.modo-disco.en-ritmo .pista-gatito-maracas {
+  filter:
+    brightness(calc(1.07 + var(--beat, 0) * .30))
+    saturate(calc(1.10 + var(--beat, 0) * .26)) !important;
+}
+
+/* Proporciones equilibradas en la tarjeta disco (#playlist) */
+body.modo-disco .party-wrap {
+  width: min(100%, 1080px);
+  gap: clamp(22px, 3.2vw, 34px);
+}
+body.modo-disco .disco-stage {
+  width: min(100%, 840px);
+  padding: 18px 24px 20px !important;
+}
+body.modo-disco .bola-disco-wrap {
+  margin: -4px 0 4px;
+}
+body.modo-disco .bola-hilo {
+  height: 12px;
+}
+body.modo-disco .bola-disco {
+  width: 76px;
+  height: 76px;
+}
+body.modo-disco .section-head {
+  margin-bottom: 14px;
+}
+body.modo-disco .section-head h2 {
+  font-size: clamp(26px, 4vw, 36px);
+}
+body.modo-disco .playlist-marco {
+  padding: 14px 16px;
+  gap: 10px;
+}
+body.modo-disco .pl-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 8px;
+}
+body.modo-disco .pl-item {
+  padding: 8px 12px;
+}
+
+/* Personajes alrededor de #playlist proporcionados */
+body.modo-disco .disco-arriba-izq { left: -34px; top: -18px; width: 142px; }
+body.modo-disco .disco-arriba-der { right: -34px; top: -18px; width: 140px; }
+body.modo-disco .disco-apoyado-izq { left: -108px; bottom: -8px; width: 162px; }
+body.modo-disco .disco-apoyado { right: -104px; bottom: -10px; width: 170px; }
+
+@media (max-width: 1020px) {
+  body.modo-disco .disco-arriba-izq { left: -12px; top: -14px; width: 108px; }
+  body.modo-disco .disco-arriba-der { right: -12px; top: -14px; width: 108px; }
+  body.modo-disco .disco-apoyado-izq { left: -16px; bottom: -14px; width: 124px; }
+  body.modo-disco .disco-apoyado { right: -18px; bottom: -16px; width: 130px; }
+}
+
+/* Proporciones de la pista de baile + nuevo grupo gatitos-grabando */
+.pista-sola.pista-grande {
+  width: min(100%, 1040px);
+  margin-bottom: 22px;
+}
+.pista-grande .pista-escenario {
+  min-height: clamp(440px, 47vw, 550px);
+  padding: clamp(24px, 3.5vw, 38px) clamp(14px, 2.5vw, 26px) 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 82%, rgba(255, 133, 216, .24), transparent 46%),
+    radial-gradient(ellipse at 24% 84%, rgba(255, 224, 138, .18), transparent 36%),
+    radial-gradient(ellipse at 76% 84%, rgba(84, 245, 255, .20), transparent 36%),
+    linear-gradient(180deg, rgba(16, 6, 32, .12), rgba(16, 6, 32, .26)),
+    url("fotos/pista-disco.jpg") center bottom / cover no-repeat;
+}
+
+/* Centro: Pompompurin */
+.pista-grande .bailarin-solo {
+  width: min(295px, 29.5%);
+  z-index: 3;
+  margin-bottom: 8px;
+}
+
+/* Fila trasera */
+.pista-gatitos-pareja {
+  left: clamp(14px, 2.2vw, 28px);
+  bottom: 58px;
+  width: min(172px, 16.8%);
+  z-index: 2;
+}
+.pista-gatitos-minecraft {
+  right: clamp(148px, 15%, 188px);
+  bottom: 46px;
+  width: min(212px, 20.5%);
+  z-index: 2;
+}
+
+/* Fila delantera */
+.pista-grande .pista-gatito-naranja {
+  left: clamp(8px, 1.4vw, 20px);
+  bottom: 0;
+  width: min(128px, 12.5%);
+  z-index: 4;
+}
+.pista-gatitos-sincro {
+  left: clamp(132px, 13.8%, 172px);
+  bottom: -10px;
+  width: min(188px, 18.2%);
+  z-index: 4;
+}
+.pista-gatitos-grabando {
+  position: absolute;
+  right: clamp(136px, 14.2%, 178px);
+  bottom: -6px;
+  width: min(192px, 18.5%);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  transition: transform .08s linear, filter .08s linear;
+}
+.pista-gatito-maracas {
+  right: clamp(10px, 1.8vw, 24px);
+  bottom: 4px;
+  width: min(160px, 15.5%);
+  z-index: 4;
+}
+
+/* Movimiento al compás para gatitos-grabando */
+body.modo-disco.en-ritmo .pista-gatitos-grabando {
+  transform:
+    translateY(calc(var(--beat, 0) * -10px))
+    rotate(calc(var(--sway, 0) * 3.5deg))
+    scale(calc(1 + var(--beat, 0) * .04));
+}
+
+@media (max-width: 720px) {
+  .disco-arriba-izq, .disco-arriba-der { width: 84px; top: -10px; }
+  .disco-apoyado-izq { position: static; width: 120px; margin: 4px auto 0; }
+  .disco-apoyado { position: static; width: 126px; margin: 4px auto 0; }
+  .pista-grande .pista-escenario { min-height: 380px; }
+  .pista-grande .bailarin-solo { width: 38%; margin-bottom: 10px; }
+  .pista-gatitos-pareja { width: 21%; left: 6px; bottom: 48px; }
+  .pista-gatitos-minecraft { width: 25%; right: 17%; bottom: 38px; }
+  .pista-grande .pista-gatito-naranja { width: 16%; left: 4px; bottom: 0; }
+  .pista-gatitos-sincro { width: 22%; left: 19%; bottom: -8px; }
+  .pista-gatitos-grabando { width: 22%; right: 18%; bottom: -5px; }
+  .pista-gatito-maracas { width: 19%; right: 4px; bottom: 2px; }
 }

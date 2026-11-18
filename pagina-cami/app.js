@@ -419,16 +419,19 @@ var CONFIG = {
       document.body.appendChild(ch);
       setTimeout(function () { ch.remove(); }, 700);   /* la borro cuando termina la animación */
     });
-    var simbolosClick = ["♡", "✦", "🐾"];
+    var esDisco = document.body.classList.contains("modo-disco");
+    var simbolosClick = esDisco ? ["♪", "♫", "✦"] : ["♡", "✦", "🐾"];
+    var coloresClick = esDisco ? ["#54f5ff", "#ff6be6", "#FFE8A3"] : ["#f08aa5", "#f0b24a"];
+    var totalChispas = esDisco ? 3 : 4;
     addEventListener("pointerdown", function (e) {
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < totalChispas; i++) {
         var el = document.createElement("span");
-        el.className = "chispa-click";
+        el.className = "chispa-click" + (esDisco ? " disco-nota" : "");
         el.textContent = simbolosClick[i % simbolosClick.length];
-        el.style.color = i % 2 === 0 ? "#f08aa5" : "#f0b24a";
+        el.style.color = coloresClick[i % coloresClick.length];
         el.style.left = e.clientX + "px";
         el.style.top = e.clientY + "px";
-        var ang = (Math.PI * 2 * i) / 4 + (Math.random() - 0.5) * 0.6;
+        var ang = (Math.PI * 2 * i) / totalChispas + (Math.random() - 0.5) * 0.6;
         var dist = 20 + Math.random() * 18;
         el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
         el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 10) + "px");
@@ -464,26 +467,74 @@ var CONFIG = {
   function ajustar() { cv.width = innerWidth; cv.height = innerHeight; }
   addEventListener("resize", ajustar);
   ajustar();
-  function lanzar() {
-    var pal = ["#FFE8A3", "#FFC4D2", "#A85A26", "#FFFCF3", "#633B25", "#F6A9BD"];
-    for (var i = 0; i < 140; i++) {
+  function lanzar(opts) {
+    opts = opts || {};
+    var modoFiesta = document.body.classList.contains("modo-disco") || opts.party;
+    var pal = modoFiesta
+      ? ["#FFE8A3", "#ff6be6", "#54f5ff", "#c89bff", "#ff85b3", "#ffffff"]
+      : ["#FFE8A3", "#FFC4D2", "#A85A26", "#FFFCF3", "#633B25", "#F6A9BD"];
+    var total = opts.cantidad || (modoFiesta ? 150 : 140);
+    var ox = typeof opts.x === "number" ? opts.x : innerWidth / 2;
+    var oy = typeof opts.y === "number" ? opts.y : (modoFiesta ? innerHeight * 0.28 : innerHeight * 0.6);
+    var formasParty = ["rect", "star", "note", "rect", "star"];
+    var notasParty = ["♫", "♪", "✦"];
+    for (var i = 0; i < total; i++) {
+      var forma = modoFiesta ? formasParty[i % formasParty.length] : "rect";
+      var spreadX = opts.suave ? 10 : 15;
+      var impulsoY = opts.suave ? (-Math.random() * 6 - 1.5) : (-Math.random() * 14 - 4);
       piezas.push({
-        x: innerWidth / 2, y: innerHeight * 0.6,
-        vx: (Math.random() - .5) * 14, vy: -Math.random() * 15 - 4,   /* velocidad en x e y */
-        s: 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
-        c: pal[i % pal.length]
+        x: ox + (Math.random() - .5) * (opts.suave ? 60 : 24),
+        y: oy,
+        vx: (Math.random() - .5) * spreadX,
+        vy: impulsoY,
+        grav: opts.suave ? .18 : .33,
+        s: (opts.suave ? 7 : 6) + Math.random() * 7,
+        r: Math.random() * 6,
+        vr: (Math.random() - .5) * .35,
+        c: pal[i % pal.length],
+        forma: forma,
+        simbolo: notasParty[i % notasParty.length],
+        brillo: modoFiesta
       });
     }
     if (!corriendo) { corriendo = true; requestAnimationFrame(animar); }
   }
+  function dibujarEstrella(ctx2d, radio) {
+    ctx2d.beginPath();
+    for (var k = 0; k < 8; k++) {
+      var rad = k % 2 === 0 ? radio : radio * 0.38;
+      var a = (k * Math.PI) / 4;
+      if (k === 0) ctx2d.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      else ctx2d.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    ctx2d.closePath();
+    ctx2d.fill();
+  }
   function animar() {
     cx.clearRect(0, 0, cv.width, cv.height);
-    piezas = piezas.filter(function (p) { return p.y < cv.height + 30; });  /* saco las que ya cayeron */
+    piezas = piezas.filter(function (p) { return p.y < cv.height + 35; });
     piezas.forEach(function (p) {
-      p.vy += .35;               /* gravedad */
+      p.vy += p.grav || .35;
+      p.vx *= .992;
       p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
-      cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      cx.save();
+      cx.translate(p.x, p.y);
+      cx.rotate(p.r);
+      cx.fillStyle = p.c;
+      if (p.brillo) {
+        cx.shadowColor = p.c;
+        cx.shadowBlur = 6;
+      }
+      if (p.forma === "star") {
+        dibujarEstrella(cx, p.s * 0.72);
+      } else if (p.forma === "note") {
+        cx.font = "800 " + Math.round(p.s * 1.45) + "px sans-serif";
+        cx.textAlign = "center";
+        cx.textBaseline = "middle";
+        cx.fillText(p.simbolo, 0, 0);
+      } else {
+        cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      }
       cx.restore();
     });
     if (piezas.length) { requestAnimationFrame(animar); }
@@ -609,9 +660,10 @@ var CONFIG = {
     });
   }
 
-  /* --- Ritmo de la música (visualizador + luces + Pompompurin) --- */
+  /* --- Ritmo de la música (visualizador + luces + Pompompurin + gatitos) --- */
   var viz = $("disco-viz"), vizBars = viz ? viz.querySelectorAll("span") : [];
   var analyser = null, freqData = null, fuenteAudioConectada = false, ritmoRaf = null;
+  var faseBalanceo = 0, ultimoTsRitmo = 0;
 
   function conectarAnalizador() {
     if (fuenteAudioConectada || location.protocol === "file:") return;
@@ -632,32 +684,58 @@ var CONFIG = {
     if (!sonando) {
       document.body.classList.remove("en-ritmo");
       document.body.style.setProperty("--beat", "0");
+      document.body.style.setProperty("--beat-high", "0");
+      document.body.style.setProperty("--sway", "0");
       for (var k = 0; k < vizBars.length; k++) vizBars[k].style.height = "6px";
       ritmoRaf = null;
+      ultimoTsRitmo = 0;
       return;
     }
     document.body.classList.add("en-ritmo");
-    var beat = 0;
+    var dt = ultimoTsRitmo ? Math.min(0.05, (ts - ultimoTsRitmo) / 1000) : 0.016;
+    ultimoTsRitmo = ts;
+    var beat = 0, high = 0;
     if (analyser && freqData) {
       analyser.getByteFrequencyData(freqData);
       var bass = (freqData[0] + freqData[1] + freqData[2]) / (3 * 255);
-      beat = Math.min(1, bass * 1.35);
+      var treble = (freqData[6] + freqData[8] + freqData[10]) / (3 * 255);
+      beat = Math.min(1, bass * 1.38);
+      high = Math.min(1, treble * 1.45);
       for (var i = 0; i < vizBars.length; i++) {
         var val = freqData[i % freqData.length] / 255;
         vizBars[i].style.height = Math.round(6 + val * 30) + "px";
       }
     } else {
-      // Sincronizado a 120 BPM (500 ms por pulso) cuando se abre local como archivo
-      var t = (ts % 500) / 500;
-      beat = Math.pow(1 - t, 2.2);
+      // Sincronizado a 122 BPM cuando se abre local como archivo
+      var t = (ts % 492) / 492;
+      beat = Math.pow(1 - t, 2.1);
+      high = 0.5 + 0.5 * Math.sin(ts * 0.013);
       for (var j = 0; j < vizBars.length; j++) {
         var wave = 0.35 + 0.65 * Math.abs(Math.sin(ts * 0.008 + j * 0.55));
         var h = 6 + (beat * 0.65 + wave * 0.35) * 28;
         vizBars[j].style.height = Math.round(h) + "px";
       }
     }
+    faseBalanceo += dt * (4.2 + beat * 3.4);
+    var sway = Math.sin(faseBalanceo) * (0.45 + beat * 0.55);
     document.body.style.setProperty("--beat", beat.toFixed(3));
+    document.body.style.setProperty("--beat-high", high.toFixed(3));
+    document.body.style.setProperty("--sway", sway.toFixed(3));
     ritmoRaf = requestAnimationFrame(loopRitmo);
+  }
+
+  var ultimaRafagaDisco = 0;
+  function rafagaBolaDisco() {
+    if (reduce || typeof lanzar !== "function") return;
+    if (!document.body.classList.contains("modo-disco")) return;
+    var ahora = Date.now();
+    if (ahora - ultimaRafagaDisco < 900) return;
+    ultimaRafagaDisco = ahora;
+    var bola = document.querySelector(".bola-disco");
+    var rect = bola ? bola.getBoundingClientRect() : null;
+    var bx = rect ? (rect.left + rect.width / 2) : innerWidth / 2;
+    var by = rect ? (rect.top + rect.height * 0.75) : innerHeight * 0.22;
+    lanzar({ x: bx, y: by, cantidad: 38, suave: true, party: true });
   }
 
   function actualizarUI() {
@@ -783,12 +861,21 @@ var CONFIG = {
     if (plBarra) plBarra.value = 0;
     if ($("pl-tiempo-act")) $("pl-tiempo-act").textContent = "0:00";
     if ($("pl-tiempo-tot")) $("pl-tiempo-tot").textContent = "0:00";
-    if (autoPlay) { iniciarActual(); }
-    else { actualizarUI(); }
+    if (autoPlay) {
+      iniciarActual();
+      rafagaBolaDisco();
+    } else {
+      actualizarUI();
+    }
   }
   function alternarPlay() {
-    if (sonando) { detenerTodo(); actualizarUI(); }
-    else { iniciarActual(); }
+    if (sonando) {
+      detenerTodo();
+      actualizarUI();
+    } else {
+      iniciarActual();
+      rafagaBolaDisco();
+    }
   }
 
   audio.addEventListener("timeupdate", function () {
@@ -813,6 +900,31 @@ var CONFIG = {
   if (btn) btn.addEventListener("click", alternarPlay);
   if ($("pl-prev")) $("pl-prev").addEventListener("click", function () { seleccionar(indice - 1, sonando); });
   if ($("pl-next")) $("pl-next").addEventListener("click", function () { seleccionar(indice + 1, sonando); });
-  if ($("party-boom")) $("party-boom").addEventListener("click", function () { if (!reduce && typeof lanzar === "function") lanzar(); });
+  var boomBtn = $("party-boom");
+  if (boomBtn) {
+    boomBtn.addEventListener("click", function () {
+      boomBtn.classList.remove("boom-disparo");
+      void boomBtn.offsetWidth;
+      boomBtn.classList.add("boom-disparo");
+      if (!reduce && typeof lanzar === "function") {
+        var r = boomBtn.getBoundingClientRect();
+        lanzar({
+          x: r.left + r.width / 2,
+          y: r.top + r.height / 2,
+          cantidad: 110,
+          party: true
+        });
+        setTimeout(function () {
+          lanzar({
+            x: innerWidth / 2,
+            y: innerHeight * 0.24,
+            cantidad: 65,
+            suave: true,
+            party: true
+          });
+        }, 140);
+      }
+    });
+  }
   actualizarUI();
 })();
