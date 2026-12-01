@@ -21,7 +21,7 @@ var CONFIG = {
     { titulo: "Me Gustas Tanto", artista: "Miranda!", src: "musica/me-gustas-tanto.mp3" },
     { titulo: "Sweet Thing", artista: "", src: "musica/sweet-thing.mp3" }
   ],
-  musica: "musica/virtual-diva.mp3",
+  musica: "",
   spotify: "",
   youtube: "",
 
@@ -33,7 +33,7 @@ var CONFIG = {
 
   /* Imagen de la portada: va al centro, arriba del título. Ejemplo: "fotos/portada.jpg"
      Si la dejo vacía, se ve el pudín dibujado */
-  imagenPortada: "fotos/portada.png",
+  imagenPortada: "fotos/logos/portada.png",
 
   /* GIFs a los lados de la página (solo se ven en pantallas de más de 900px de ancho).
      Cada lado puede tener varios GIFs: van cambiando solos cada pocos segundos.

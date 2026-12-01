@@ -1,0 +1,11 @@
+CARPETA EXCLUSIVA PARA LA MÚSICA DEL INDEX (PORTADA)
+====================================================
+
+1. Guarda aquí tu archivo MP3 exclusivo para index.html.
+2. Por defecto está configurado para llamarse:
+   cancion-index.mp3
+
+3. Si le pones otro nombre, solo cambia la línea en app.js dentro de CONFIG.musicaIndex:
+   src: "musica_index/tu-cancion.mp3"
+
+Esta música es totalmente independiente de la carpeta 'musica/' usada en playlist.html.
