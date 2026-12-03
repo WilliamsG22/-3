@@ -1,7 +1,7 @@
 /* ============================================================
    GALERIA.JS: Museo Digital CAMI.
    Conserva todas las obras reales, subida con IndexedDB,
-   personalización de marcos, buscador, favoritos y música lofi.
+   personalización de marcos, fichas de obra, buscador y música lofi de fondo.
    ============================================================ */
 
 /* ---------- 1. LO QUE PUEDO EDITAR ---------- */
@@ -31,18 +31,16 @@ var CONFIG_GALERIA = {
 
   /* Obras reales de la galería con marcos de colores variados */
   obras: [
-    { src: "arte/osita-rosa.jpg",      titulo: "Osita rosa",           fecha: "", marco: "rosa",    grosor: "medio",  forma: "rect" },
-    { src: "arte/payasitas.jpg",       titulo: "Payasitas",            fecha: "", marco: "lila",    grosor: "grueso", forma: "rect" },
-    { src: "arte/dante-pizza.jpg",     titulo: "Dante y su pizza",     fecha: "", marco: "coral",   grosor: "medio",  forma: "rect" },
-    { src: "arte/esqueleto-agua.jpg",  titulo: "Esqueleto en el agua", fecha: "", marco: "celeste", grosor: "fino",   forma: "rect" },
-    { src: "arte/manos-de-tijera.jpg", titulo: "Manos de Tijera",      fecha: "", marco: "menta",   grosor: "grueso", forma: "rect" }
+    { src: "arte/osita-rosa.jpg",      titulo: "Osita rosa",           fecha: "", info: "", tecnica: "", marco: "rosa",    grosor: "medio",  forma: "rect" },
+    { src: "arte/payasitas.jpg",       titulo: "Payasitas",            fecha: "", info: "", tecnica: "", marco: "lila",    grosor: "grueso", forma: "rect" },
+    { src: "arte/dante-pizza.jpg",     titulo: "Dante y su pizza",     fecha: "", info: "", tecnica: "", marco: "coral",   grosor: "medio",  forma: "rect" },
+    { src: "arte/esqueleto-agua.jpg",  titulo: "Esqueleto en el agua", fecha: "", info: "", tecnica: "", marco: "celeste", grosor: "fino",   forma: "rect" },
+    { src: "arte/manos-de-tijera.jpg", titulo: "Manos de Tijera",      fecha: "", info: "", tecnica: "", marco: "menta",   grosor: "grueso", forma: "rect" }
   ],
 
-  musica: [
-    { titulo: "Tarde de pinceles", src: "" },
-    { titulo: "Té y acuarelas", src: "" },
-    { titulo: "Lluvia en el taller", src: "" }
-  ]
+  /* Un solo tema lofi que suena al abrir la página (sin reproductor).
+     Para usar otra canción, reemplaza el archivo o cambia el nombre aquí. */
+  musica: { src: "musica_galeria/lofi-galeria.mp3", volumen: 0.45 }
 };
 
 /* ---------- 2. LÓGICA ---------- */
@@ -166,6 +164,8 @@ var CONFIG_GALERIA = {
     var d = {
       titulo: s.titulo !== undefined ? s.titulo : (base.titulo || ""),
       fecha: s.fecha !== undefined ? s.fecha : (base.fecha || ""),
+      info: s.info !== undefined ? s.info : (base.info || ""),
+      tecnica: s.tecnica !== undefined ? s.tecnica : (base.tecnica || ""),
       marco: s.marco || base.marco || MARCOS_AUTO[i % MARCOS_AUTO.length],
       grosor: s.grosor || base.grosor || ["medio", "fino", "grueso"][i % 3],
       forma: s.forma || base.forma || "rect",
@@ -287,6 +287,17 @@ var CONFIG_GALERIA = {
   }
 
   /* ---------- Sección Obras Destacadas ---------- */
+  function agregarBloque(cont, titulo, texto) {
+    var bloque = document.createElement("div");
+    bloque.className = "cam-card-bloque";
+    var b = document.createElement("b");
+    b.textContent = titulo;
+    var p = document.createElement("p");
+    p.textContent = texto;
+    bloque.appendChild(b);
+    bloque.appendChild(p);
+    cont.appendChild(bloque);
+  }
   function pintarDestacadas() {
     var grid = $("cam-destacadas-grid");
     if (!grid) return;
@@ -319,6 +330,18 @@ var CONFIG_GALERIA = {
       artista.className = "cam-card-artista";
       artista.textContent = "Por " + C.nombre + (d.fecha ? " · " + d.fecha : "");
 
+      var ficha = document.createElement("div");
+      ficha.className = "cam-card-ficha";
+      if (d.info || d.tecnica) {
+        if (d.info) agregarBloque(ficha, "Sobre esta obra", d.info);
+        if (d.tecnica) agregarBloque(ficha, "Cómo se hizo", d.tecnica);
+      } else {
+        var vacia = document.createElement("p");
+        vacia.className = "cam-card-vacia";
+        vacia.textContent = "Aún sin historia: ábrela para contar de qué trata y cómo la hiciste ✎";
+        ficha.appendChild(vacia);
+      }
+
       var pie = document.createElement("div");
       pie.className = "cam-card-pie";
 
@@ -332,6 +355,7 @@ var CONFIG_GALERIA = {
 
       info.appendChild(h3);
       info.appendChild(artista);
+      info.appendChild(ficha);
       info.appendChild(pie);
 
       card.appendChild(marco);
@@ -477,6 +501,13 @@ var CONFIG_GALERIA = {
       b.setAttribute("aria-checked", b.dataset.valor === valor ? "true" : "false");
     });
   }
+  function pintarFicha(info, tecnica) {
+    $("g-ficha-info").textContent = info;
+    $("g-ficha-tecnica").textContent = tecnica;
+    $("g-ficha-info-bloque").hidden = !info.trim();
+    $("g-ficha-tecnica-bloque").hidden = !tecnica.trim();
+    $("g-v-ficha").hidden = !info.trim() && !tecnica.trim();
+  }
   function refrescarVisor() {
     var d = datos(cuadroActual);
     $("g-v-marco").className = claseMarco(d) + " g-v-marco";
@@ -492,6 +523,7 @@ var CONFIG_GALERIA = {
       ratioVisor(r);
     };
     $("g-v-placa").textContent = d.titulo + (d.titulo && d.fecha ? " · " : "") + d.fecha;
+    pintarFicha(d.info, d.tecnica);
     marcarOpciones("g-v-colores", d.marco);
     marcarOpciones("g-v-grosores", d.grosor);
     marcarOpciones("g-v-formas", d.forma);
@@ -502,6 +534,8 @@ var CONFIG_GALERIA = {
     var d = datos(i);
     $("g-v-titulo").value = d.titulo;
     $("g-v-fecha").value = d.fecha;
+    $("g-v-info").value = d.info;
+    $("g-v-tecnica").value = d.tecnica;
     $("g-v-nota").textContent = "Lo que cambies se guarda solo en este navegador.";
     refrescarVisor();
     visor.hidden = false;
@@ -526,6 +560,14 @@ var CONFIG_GALERIA = {
     cambiar(cuadroActual, { fecha: e.target.value });
     $("g-v-placa").textContent = $("g-v-titulo").value + ($("g-v-titulo").value && e.target.value ? " · " : "") + e.target.value;
   });
+  $("g-v-info").addEventListener("input", function (e) {
+    cambiar(cuadroActual, { info: e.target.value });
+    pintarFicha(e.target.value, $("g-v-tecnica").value);
+  });
+  $("g-v-tecnica").addEventListener("input", function (e) {
+    cambiar(cuadroActual, { tecnica: e.target.value });
+    pintarFicha($("g-v-info").value, e.target.value);
+  });
   $("g-v-cambiar").addEventListener("click", function () {
     cuadroPendiente = cuadroActual;
     $("g-file-slot").click();
@@ -541,152 +583,75 @@ var CONFIG_GALERIA = {
   });
 
   /* ============================================================
-     MÚSICA LOFI
+     MÚSICA LOFI DE FONDO
+     Un solo tema en bucle, sin reproductor. Intenta sonar apenas
+     abre la página; si el navegador lo bloquea (pasa mucho hasta
+     que la persona toca algo), arranca en el primer toque o tecla.
      ============================================================ */
-  var pistas = (C.musica && C.musica.length) ? C.musica.slice() : [{ titulo: "Lofi", src: "" }];
-  var iPista = 0, sonando = false;
-  var audio = new Audio();
-  audio.volume = 0.6;
-  var ctx = null, master = null, filtro = null, ruido = null, ruidoNodo = null, temporizador = null, proximo = 0;
-  var PROGRESIONES = [
-    { bpm: 72, acordes: [[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]] },
-    { bpm: 66, acordes: [[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]] },
-    { bpm: 76, acordes: [[50,53,57,60],[55,58,62,65],[48,52,55,59],[53,57,60,64]] }
-  ];
-  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  (function musicaDeFondo() {
+    if (!C.musica || !C.musica.src) return;
+    var meta = C.musica.volumen > 0 ? Math.min(1, C.musica.volumen) : 0.45;
+    var tema = new Audio(C.musica.src);
+    tema.loop = true;
+    tema.preload = "auto";
+    tema.volume = 0;
+    var EVENTOS = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+    var CLAVE_SILENCIO = "galeria-cami-silencio";
+    var boton = $("g-silencio");
+    var fundido = null;
+    var silenciada = false;
+    try { silenciada = localStorage.getItem(CLAVE_SILENCIO) === "1"; } catch (e) {}
 
-  function prepararAudio() {
-    if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain();
-      master.gain.value = 0.6;
-      filtro = ctx.createBiquadFilter();
-      filtro.type = "lowpass"; filtro.frequency.value = 1600;
-      master.connect(filtro); filtro.connect(ctx.destination);
-      var largo = ctx.sampleRate * 2;
-      ruido = ctx.createBuffer(1, largo, ctx.sampleRate);
-      var datosR = ruido.getChannelData(0);
-      for (var k = 0; k < largo; k++) datosR[k] = Math.random() * 2 - 1;
+    function pintarBoton() {
+      if (!boton) return;
+      boton.setAttribute("aria-pressed", silenciada ? "true" : "false");
+      var t = silenciada ? "Activar música" : "Silenciar música";
+      boton.setAttribute("aria-label", t);
+      boton.title = t;
     }
-    if (ctx.state === "suspended") ctx.resume();
-  }
-  function acorde(notas, t, dur) {
-    notas.forEach(function (m, k) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = k % 2 ? "triangle" : "sine";
-      o.frequency.value = mtof(m);
-      o.detune.value = (Math.random() - 0.5) * 10;
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.06, t + 0.4);
-      g.gain.linearRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(master);
-      o.start(t); o.stop(t + dur + 0.05);
-    });
-    var bajo = ctx.createOscillator(), gb = ctx.createGain();
-    bajo.type = "sine"; bajo.frequency.value = mtof(notas[0] - 12);
-    gb.gain.setValueAtTime(0.0001, t);
-    gb.gain.linearRampToValueAtTime(0.16, t + 0.05);
-    gb.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.9);
-    bajo.connect(gb); gb.connect(master);
-    bajo.start(t); bajo.stop(t + dur);
-  }
-  function bombo(t) {
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "sine";
-    o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
-    g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.3);
-  }
-  function platillo(t, fuerza) {
-    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = ruido; f.type = "highpass"; f.frequency.value = 6500;
-    g.gain.setValueAtTime(fuerza, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + 0.1);
-  }
-  function compas(t, prog) {
-    var beat = 60 / prog.bpm, dur = beat * 4;
-    var n = Math.floor(t / dur) % prog.acordes.length;
-    acorde(prog.acordes[n], t, dur + 0.4);
-    bombo(t); bombo(t + beat * 2.5);
-    for (var b = 0; b < 8; b++) platillo(t + b * beat / 2 + (b % 2 ? beat * 0.06 : 0), b % 2 ? 0.05 : 0.025);
-    if (Math.random() < 0.8) {
-      var ac = prog.acordes[n], nota = ac[Math.floor(Math.random() * ac.length)] + 12;
-      var o = ctx.createOscillator(), g = ctx.createGain(), tn = t + beat * (1 + Math.floor(Math.random() * 3)) + 0.02;
-      o.type = "triangle"; o.frequency.value = mtof(nota);
-      g.gain.setValueAtTime(0.0001, tn); g.gain.linearRampToValueAtTime(0.05, tn + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, tn + 1.2);
-      o.connect(g); g.connect(master); o.start(tn); o.stop(tn + 1.3);
+    function subirVolumen() {
+      clearInterval(fundido);
+      fundido = setInterval(function () {
+        var v = Math.min(meta, tema.volume + meta / 40);
+        tema.volume = v;
+        if (v >= meta) clearInterval(fundido);
+      }, 50);
     }
-  }
-  function iniciarGenerado() {
-    prepararAudio();
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-    master.gain.linearRampToValueAtTime(audio.volume, ctx.currentTime + 0.4);
-    var prog = PROGRESIONES[iPista % PROGRESIONES.length];
-    var dur = (60 / prog.bpm) * 4;
-    proximo = Math.ceil(ctx.currentTime / dur) * dur + 0.05;
-    ruidoNodo = ctx.createBufferSource();
-    var fb = ctx.createBiquadFilter(), gr = ctx.createGain();
-    ruidoNodo.buffer = ruido; ruidoNodo.loop = true;
-    fb.type = "bandpass"; fb.frequency.value = 2800;
-    gr.gain.value = 0.006;
-    ruidoNodo.connect(fb); fb.connect(gr); gr.connect(master); ruidoNodo.start();
-    clearInterval(temporizador);
-    temporizador = setInterval(function () {
-      while (proximo < ctx.currentTime + 1.5) { compas(proximo, prog); proximo += dur; }
-    }, 400);
-    while (proximo < ctx.currentTime + 1.5) { compas(proximo, prog); proximo += dur; }
-  }
-  function detenerGenerado() {
-    clearInterval(temporizador);
-    if (ruidoNodo) { try { ruidoNodo.stop(); } catch (e) {} ruidoNodo = null; }
-    if (ctx && master) {
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+    function dejarDeEscuchar() {
+      EVENTOS.forEach(function (ev) { document.removeEventListener(ev, intentar, true); });
     }
-  }
+    function intentar(e) {
+      if (silenciada) return;
+      if (e && boton && boton.contains(e.target)) return;
+      var p = tema.play();
+      if (p && p.then) {
+        p.then(function () {
+          if (silenciada) { tema.pause(); return; }
+          dejarDeEscuchar(); subirVolumen();
+        }, function () {});
+      }
+    }
+    function alternar() {
+      silenciada = !silenciada;
+      try { localStorage.setItem(CLAVE_SILENCIO, silenciada ? "1" : "0"); } catch (e) {}
+      pintarBoton();
+      clearInterval(fundido);
+      if (silenciada) {
+        tema.pause();
+      } else {
+        tema.volume = 0;
+        EVENTOS.forEach(function (ev) { document.addEventListener(ev, intentar, true); });
+        intentar();
+      }
+    }
+    if (boton) boton.addEventListener("click", alternar);
 
-  function pintarMusica() {
-    $("g-m-titulo").textContent = pistas[iPista].titulo || "Lofi";
-    $("g-m-play").textContent = sonando ? "❚❚" : "▶";
-    $("g-m-play").setAttribute("aria-pressed", sonando ? "true" : "false");
-    $("g-disco").classList.toggle("girando", sonando);
-  }
-  function parar() {
-    if (!audio.paused) audio.pause();
-    detenerGenerado();
-    sonando = false;
-  }
-  function tocar() {
-    var p = pistas[iPista];
-    if (p.src) {
-      if (audio.getAttribute("data-src") !== p.src) { audio.src = p.src; audio.setAttribute("data-src", p.src); }
-      audio.play().then(function () { sonando = true; pintarMusica(); }, function () {
-        p.src = "";
-        tocar();
-      });
-      return;
+    pintarBoton();
+    if (!silenciada) {
+      EVENTOS.forEach(function (ev) { document.addEventListener(ev, intentar, true); });
+      intentar();
     }
-    try { iniciarGenerado(); sonando = true; } catch (e) { sonando = false; }
-    pintarMusica();
-  }
-  function cambiarPista(n, seguir) {
-    parar();
-    iPista = (n + pistas.length) % pistas.length;
-    if (seguir) tocar(); else pintarMusica();
-  }
-  audio.addEventListener("ended", function () { cambiarPista(iPista + 1, true); });
-  audio.addEventListener("error", function () {
-    if (pistas[iPista] && pistas[iPista].src && sonando) { pistas[iPista].src = ""; tocar(); }
-  });
-  $("g-m-play").addEventListener("click", function () { if (sonando) { parar(); pintarMusica(); } else tocar(); });
-  $("g-m-prev").addEventListener("click", function () { cambiarPista(iPista - 1, sonando); });
-  $("g-m-next").addEventListener("click", function () { cambiarPista(iPista + 1, sonando); });
-  $("g-m-vol").addEventListener("input", function (e) {
-    audio.volume = e.target.value / 100;
-    if (ctx && master && sonando && !pistas[iPista].src) master.gain.value = audio.volume;
-  });
+  })();
 
   /* ---------- Partículas flotantes suaves ---------- */
   (function decorar() {
@@ -708,7 +673,6 @@ var CONFIG_GALERIA = {
 
   /* ---------- Inicio ---------- */
   cargarEstado();
-  pintarMusica();
   pintarPared();
   abrirIDB().then(idbLeerTodo).then(pintarPared);
 })();

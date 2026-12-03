@@ -147,24 +147,26 @@
       <!-- Mascota decorativa: Gatito Pixel Art -->
       <div class="cam-mascota" title="Mimi, la curadora del museo" aria-label="Mascota gatito pixel art">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="3" y="2" width="2" height="2" fill="#5b283a"/>
-          <rect x="11" y="2" width="2" height="2" fill="#5b283a"/>
+          <rect x="3" y="2" width="2" height="2" fill="#2a2430"/>
+          <rect x="11" y="2" width="2" height="2" fill="#2a2430"/>
           <rect x="4" y="3" width="1" height="1" fill="#ff9ebb"/>
           <rect x="11" y="3" width="1" height="1" fill="#ff9ebb"/>
-          <rect x="3" y="4" width="10" height="6" fill="#fffaf5"/>
-          <rect x="2" y="5" width="1" height="4" fill="#fffaf5"/>
-          <rect x="13" y="5" width="1" height="4" fill="#fffaf5"/>
-          <rect x="5" y="6" width="1" height="2" fill="#4b142b"/>
-          <rect x="10" y="6" width="1" height="2" fill="#4b142b"/>
+          <rect x="3" y="4" width="10" height="6" fill="#2a2430"/>
+          <rect x="2" y="5" width="1" height="4" fill="#2a2430"/>
+          <rect x="13" y="5" width="1" height="4" fill="#2a2430"/>
+          <rect x="4" y="4" width="3" height="1" fill="#41394b"/>
+          <rect x="5" y="6" width="1" height="2" fill="#ffe58a"/>
+          <rect x="10" y="6" width="1" height="2" fill="#ffe58a"/>
           <rect x="4" y="8" width="1" height="1" fill="#ff85b3"/>
           <rect x="11" y="8" width="1" height="1" fill="#ff85b3"/>
-          <rect x="7" y="7" width="2" height="1" fill="#e83d83"/>
-          <rect x="4" y="10" width="8" height="4" fill="#fffaf5"/>
+          <rect x="7" y="7" width="2" height="1" fill="#ff85b3"/>
+          <rect x="4" y="10" width="8" height="4" fill="#2a2430"/>
+          <rect x="5" y="11" width="2" height="2" fill="#41394b"/>
           <rect x="7" y="10" width="2" height="1" fill="#e6a84d"/>
-          <rect x="4" y="14" width="2" height="1" fill="#ffd3e2"/>
-          <rect x="10" y="14" width="2" height="1" fill="#ffd3e2"/>
-          <rect x="13" y="11" width="2" height="2" fill="#fffaf5"/>
-          <rect x="14" y="9" width="1" height="2" fill="#fffaf5"/>
+          <rect x="4" y="14" width="2" height="1" fill="#41394b"/>
+          <rect x="10" y="14" width="2" height="1" fill="#41394b"/>
+          <rect x="13" y="11" width="2" height="2" fill="#2a2430"/>
+          <rect x="14" y="9" width="1" height="2" fill="#2a2430"/>
         </svg>
         <span class="cam-mascota-globo">miau! ♡</span>
       </div>
@@ -189,7 +191,14 @@
   <!-- Sección Sobre CAM -->
   <section class="cam-sobre" id="sobre-cam" aria-labelledby="titulo-sobre">
     <div class="cam-sobre-card">
-      <div class="cam-sobre-deco" aria-hidden="true">🎨 ✦ 🖌️</div>
+      <div class="cam-pompom">
+        <span class="cam-spark sp1" aria-hidden="true">✦</span>
+        <span class="cam-spark sp2" aria-hidden="true">✿</span>
+        <span class="cam-spark sp3" aria-hidden="true">♡</span>
+        <span class="cam-spark sp4" aria-hidden="true">✦</span>
+        <img src="imagenes/pompompurin-artista.png" alt="Pompompurin artista con boina y pincel" width="170" draggable="false">
+        <span class="cam-pompom-sombra" aria-hidden="true"></span>
+      </div>
       <span class="label">SOBRE EL MUSEO</span>
       <h2 id="titulo-sobre">Un espacio creado con cariño para el arte de <span id="g-nombre-sobre">Cami</span></h2>
       <p>El <strong>Museo Digital CAMI</strong> nació para conservar, enmarcar y celebrar cada ilustración, boceto y pintura. Aquí cada trazo tiene su propia luz, su marco a medida y un rincón especial en la galería.</p>
@@ -200,21 +209,25 @@
     </div>
   </section>
 
-  <footer class="g-pie">Hecho con cariño para una artista · Museo Digital CAMI ♡</footer>
+  <footer class="g-pie g-dedicatoria">
+    <div class="g-ded-card">
+      <video class="g-ded-personaje" autoplay loop muted playsinline preload="auto" poster="imagenes/willito-poster.png" aria-label="Personaje animado">
+        <source src="imagenes/willito.webm" type="video/webm">
+      </video>
+      <div class="g-ded-cuerpo">
+        <span class="g-ded-deco" aria-hidden="true">✿ ♡ ✿</span>
+        <p class="g-ded-txt">Aquí tienes tu galería de arte, para que nunca dejes de dibujar.<br>Tienes talento, sigue así. Te amo ♡</p>
+        <p class="g-ded-firma">— by willito</p>
+      </div>
+    </div>
+  </footer>
 </div>
 
-<!-- Reproductor de música ambiental lofi -->
-<div class="g-musica" id="g-musica" role="group" aria-label="Música lofi">
-  <div class="g-disco" id="g-disco" aria-hidden="true">♪</div>
-  <div class="g-musica-info">
-    <small>Música ambiental · Sala CAMI</small>
-    <b id="g-m-titulo">Lofi</b>
-  </div>
-  <button class="g-btn" id="g-m-prev" type="button" aria-label="Canción anterior">⏮</button>
-  <button class="g-btn g-play" id="g-m-play" type="button" aria-pressed="false" aria-label="Reproducir o pausar">▶</button>
-  <button class="g-btn" id="g-m-next" type="button" aria-label="Siguiente canción">⏭</button>
-  <input class="g-vol" id="g-m-vol" type="range" min="0" max="100" value="60" aria-label="Volumen">
-</div>
+<!-- Botón para silenciar la música de fondo -->
+<button class="g-silencio" id="g-silencio" type="button" aria-pressed="false" aria-label="Silenciar música" title="Silenciar música">
+  <svg class="ico-suena" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+  <svg class="ico-calla" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
 
 <!-- Visor y editor de cuadros -->
 <div class="g-visor" id="g-visor" hidden>
@@ -227,6 +240,16 @@
         <div class="g-passpartout"><img id="g-v-img" alt=""></div>
       </div>
       <p class="g-v-placa" id="g-v-placa"></p>
+      <div class="g-v-ficha" id="g-v-ficha" hidden>
+        <div class="g-ficha-bloque" id="g-ficha-info-bloque" hidden>
+          <b>Sobre esta obra</b>
+          <p id="g-ficha-info"></p>
+        </div>
+        <div class="g-ficha-bloque" id="g-ficha-tecnica-bloque" hidden>
+          <b>Cómo se hizo</b>
+          <p id="g-ficha-tecnica"></p>
+        </div>
+      </div>
     </div>
 
     <div class="g-v-panel">
@@ -237,6 +260,13 @@
       </label>
       <label class="g-campo">Fecha
         <input type="text" id="g-v-fecha" maxlength="30" placeholder="Ej: Noviembre 2026">
+      </label>
+
+      <label class="g-campo">Sobre esta obra
+        <textarea id="g-v-info" rows="3" maxlength="400" placeholder="Cuenta de qué trata, qué te inspiró..."></textarea>
+      </label>
+      <label class="g-campo">Cómo se hizo
+        <textarea id="g-v-tecnica" rows="3" maxlength="400" placeholder="Materiales, técnica, programa, cuánto te demoraste..."></textarea>
       </label>
 
       <div class="g-campo">Color del marco
