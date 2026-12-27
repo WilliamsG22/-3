@@ -1185,3 +1185,67 @@ var CONFIG = {
     secciones.forEach(function (x) { io.observe(x.s); });
   }
 })();
+
+/* ---------- Soniditos al tocar (solo en el index) ---------- */
+(function () {
+  var dibujo = document.getElementById("dedicatoria-dibujo");
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!dibujo || !AC) return;
+  var ctx = null, ultimaMelodia = 0;
+
+  /* Una notita corta y suave: sube de "desde" a "hasta" (en Hz) */
+  function tono(desde, hasta, espera, dur, vol) {
+    var t = ctx.currentTime + espera;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(desde, t);
+    o.frequency.exponentialRampToValueAtTime(hasta, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+
+  /* Saltito gelatinoso, como un pudín */
+  function saltar(el) {
+    if (!el.animate) return;
+    el.animate([
+      { translate: "0 0", scale: "1 1", rotate: "0deg" },
+      { translate: "0 4px", scale: "1.15 0.82", rotate: "0deg", offset: 0.15 },
+      { translate: "0 -28px", scale: "0.9 1.12", rotate: "-6deg", offset: 0.42 },
+      { translate: "0 0", scale: "1.1 0.9", rotate: "5deg", offset: 0.68 },
+      { translate: "0 -6px", scale: "0.96 1.04", rotate: "-2deg", offset: 0.84 },
+      { translate: "0 0", scale: "1 1", rotate: "0deg" }
+    ], { duration: 750, easing: "ease-out" });
+  }
+  document.querySelectorAll(".pudin, #portada-img").forEach(function (el) { el.style.cursor = "pointer"; });
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("button, .chip, .btn, summary, .menu a, #dedicatoria-dibujo, .pudin, #portada-img");
+    if (!el) return;
+    try {
+      if (!ctx) ctx = new AC();
+      if (ctx.state === "suspended") ctx.resume();
+      if (el === dibujo) {           /* cambio de pelo: melodía romántica tipo cajita musical */
+        if (ctx.currentTime < ultimaMelodia) return;   /* no se enciman si toca muy seguido */
+        ultimaMelodia = ctx.currentTime + 3.2;
+        /* acordes suaves de fondo: Fa mayor 7 y después Do mayor */
+        [175, 262, 330, 440].forEach(function (f) { tono(f, f, 0, 1.7, 0.045); });
+        [131, 262, 330, 392].forEach(function (f) { tono(f, f, 1.5, 2, 0.045); });
+        /* melodía lenta: [nota en Hz, cuándo empieza, cuánto dura] */
+        [[880, 0, 0.7], [1047, 0.35, 0.7], [1319, 0.7, 1], [1175, 1.15, 0.6], [1047, 1.5, 2]].forEach(function (n) {
+          tono(n[0], n[0], n[1], n[2], 0.11);
+          tono(n[0] * 2, n[0] * 2, n[1], n[2] * 0.6, 0.018);   /* brillo de cajita */
+        });
+      } else if (el.matches(".pudin, #portada-img")) {   /* Pompompurin: "pu-rín" y saltito */
+        tono(520, 880, 0, 0.14);
+        tono(988, 1568, 0.16, 0.18);
+        tono(2093, 2093, 0.34, 0.35, 0.07);
+        saltar(el);
+      } else {                       /* botones: un "pop" piola */
+        tono(420, 720, 0, 0.11);
+      }
+    } catch (err) {}
+  }, true);
+})();
