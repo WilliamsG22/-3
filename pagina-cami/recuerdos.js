@@ -225,6 +225,14 @@ var RECUERDOS = [
     titulo: "2 años",
     fecha: "",
     texto: "Dos años juntos ♡",
+    dialogos: [
+      { quien: 0, texto: "No sabes lo feliz que me hace poder cumplir otro año a tu lado." },
+      { quien: 0, texto: "Gracias por cada momento, cada sonrisa, cada abrazo y por todo el amor que me entregas." },
+      { quien: 0, texto: "Sé que no todo ha sido perfecto, pero a pesar de cualquier dificultad, seguimos aquí, eligiéndonos y construyendo nuestra historia juntos." },
+      { quien: 0, texto: "Quiero que sepas que eres una persona muy especial para mí y que no cambiaría todo lo que hemos vivido." },
+      { quien: 0, texto: "Espero que sean muchos años más, llenos de amor, aventuras, risas y sueños por cumplir juntos." },
+      { quien: 0, texto: "Te amo muchísimo, mi niña. Gracias por estos dos años tan bonitos.", abrazo: true }
+    ],
     imagen: "fotos/recuerdos/recuerdo9.webp", imagen16: "fotos/recuerdos/recuerdo9-16bit.webp", animada: true,   /* 4 videos seguidos, sin sonido */
     musica: "musica/recuerdo9.mp3",
     cancion: "Men I Trust - Show Me How",
@@ -679,7 +687,7 @@ var PERSONAJES_COLOR = [
   function lineasDe(r) {
     if (r.dialogos && r.dialogos.length) {
       return r.dialogos.map(function (d) {
-        return typeof d === "string" ? { quien: 0, texto: d } : { quien: d.quien === 1 ? 1 : 0, texto: d.texto || "", animar: d.animar, pausa: d.pausa, corazones: d.corazones, experiencia: d.experiencia };
+        return typeof d === "string" ? { quien: 0, texto: d } : { quien: d.quien === 1 ? 1 : 0, texto: d.texto || "", animar: d.animar, pausa: d.pausa, corazones: d.corazones, experiencia: d.experiencia, abrazo: d.abrazo };
       });
     }
     return [{ quien: -1, texto: r.texto || "" }];
@@ -738,6 +746,7 @@ var PERSONAJES_COLOR = [
       nodo.textContent = l.texto;
       if (l.corazones) lluviaCorazones();
       if (l.experiencia && !dlgTerminado) experiencia();
+      if (l.abrazo) abrazo();
       dlgTerminado = true;
       terminarLinea = null;
       var sig = dlgLista[idx + 1];
@@ -806,7 +815,50 @@ var PERSONAJES_COLOR = [
     }, ms);
   }
 
+  /* --- Corazones alrededor de los dos al terminar el mensaje --- */
+  var relojAbrazo = null;
+  function pararAbrazo() {
+    clearInterval(relojAbrazo); relojAbrazo = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".cor-abrazo"), function (n) { n.remove(); });
+  }
+  function corazonAlrededor(nodo) {
+    var r = nodo.getBoundingClientRect(), c = el("span", "cor-abrazo");
+    var ang = Math.random() * Math.PI * 2, tam = 18 + Math.random() * 18;
+    var x = r.left + r.width / 2 + Math.cos(ang) * r.width * 0.65;
+    var y = r.top + r.height / 2 + Math.sin(ang) * r.height * 0.52;
+    c.textContent = "\u2665";
+    c.setAttribute("aria-hidden", "true");
+    c.style.cssText = "position:fixed;pointer-events:none;z-index:200;line-height:1;color:" +
+      (Math.random() < 0.5 ? "#ff3d7f" : "#ff8ab8") + ";text-shadow:2px 2px 0 #3b1c32;font-size:" + tam + "px;left:" +
+      (x - tam / 2) + "px;top:" + (y - tam / 2) + "px";
+    $("escena").appendChild(c);
+    if (!c.animate) { setTimeout(function () { c.remove(); }, 2000); return; }
+    c.animate([{ transform: "translateY(8px) scale(.3)", opacity: 0 }, { transform: "translateY(-6px) scale(1.1)", opacity: 1, offset: 0.3 },
+               { transform: "translateY(-34px) scale(1)", opacity: 0 }], { duration: 2000, fill: "both" })
+      .onfinish = function () { c.remove(); };
+  }
+  function abrazo() {
+    pararAbrazo();
+    function tanda() { corazonAlrededor($("esc-p1")); corazonAlrededor($("esc-p2")); }
+    for (var i = 0; i < 12; i++) tanda();
+    if (!reduce) relojAbrazo = setInterval(tanda, 180);
+  }
+
+  /* --- Música de la portada: suena al entrar a Recuerdos y se calla dentro de cada uno --- */
+  var portada = new Audio("musica/portada.mp3");
+  portada.loop = true;
+  portada.volume = 0.6;
+  function tocarPortada() {
+    if (!$("escena").hidden || document.hidden || !portada.paused) return;
+    var p = portada.play();
+    if (p && p.catch) p.catch(function () {});   /* si el navegador no deja todavía, parte al primer toque */
+  }
+  ["pointerdown", "keydown", "touchend", "click"].forEach(function (ev) { document.addEventListener(ev, tocarPortada); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) portada.pause(); else tocarPortada(); });
+  setTimeout(tocarPortada, 0);
+
   function mostrar(i, dir) {
+    pararAbrazo();
     actual = i;
     var r = RECUERDOS[i];
     escena.classList.toggle("tema-bloques", r.tema === "bloques");
@@ -854,11 +906,13 @@ var PERSONAJES_COLOR = [
     escena.hidden = false;
     prepararVoz();
     prepararEfectos();
+    portada.pause();
     document.body.style.overflow = "hidden";
     mostrar(i, 0);
     $("esc-cerrar").focus();
   }
   function cerrar() {
+    pararAbrazo();
     clearTimeout(esperaEfecto);
     pararMusica();
     detenerDialogos();
@@ -866,6 +920,7 @@ var PERSONAJES_COLOR = [
     document.body.style.overflow = "";
     actual = -1;
     if (vuelveA) vuelveA.focus();
+    tocarPortada();
   }
   function ir(paso) {
     var n = RECUERDOS.length;
