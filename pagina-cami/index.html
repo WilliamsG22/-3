@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Un cumpleaños mágico para Cami ♡</title>
+  <link rel="icon" type="image/png" href="iconos/cumple.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
@@ -31,7 +32,7 @@
     }
   </style>
 </head>
-<body>
+<body class="con-menu">
 
 <!-- Esta es la estructura de la página. Los textos que cambian (nombre, razones, fotos) se llenan desde app.js -->
 
@@ -39,6 +40,25 @@
 
 <!-- Capa del fondo: aquí app.js pone puditos, estrellas y huellitas que flotan -->
 <div class="fondo" id="fondo" aria-hidden="true"></div>
+
+<!-- MENÚ de arriba: en el computador se ve completo, en el celular se abre con el botón de las 3 rayitas -->
+<nav class="menu" id="menu" aria-label="Menú principal">
+  <div class="menu-barra">
+    <a class="menu-logo" href="#inicio"><span aria-hidden="true">♡</span> Cami</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    <ul class="menu-links" id="menu-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sorpresas">Sorpresas</a></li>
+      <li><a href="#contador">Juntos</a></li>
+      <li><a href="#razones">99 razones</a></li>
+      <li><a href="#momentos">Momentos</a></li>
+      <li><a href="#invitacion">Invitación</a></li>
+      <li><a class="menu-extra" href="recuerdos.html">Recuerdos</a></li>
+      <li><a class="menu-extra" href="galeria.html">Galería</a></li>
+      <li><a class="menu-extra" href="playlist.html">Party ♫</a></li>
+    </ul>
+  </div>
+</nav>
 
 <!-- Botón fijo de la música, abajo a la derecha -->
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="Tocar música">
@@ -53,7 +73,7 @@
 <div class="wrap">
 
   <!-- 1. Portada -->
-  <header class="hero">
+  <header class="hero" id="inicio">
     <span class="deco d1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15.5 2 12.5 2 8.8A5 5 0 0 1 12 7a5 5 0 0 1 10 1.8c0 3.7-3 6.7-10 12.200z"/></svg></span>
     <span class="deco d2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3 7.5 8 .7-6.1 5.3 1.9 7.8L12 18l-6.8 4.3 1.9-7.8L1 9.2l8-.7z"/></svg></span>
     <span class="deco d3" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="6"/><circle cx="26" cy="15" r="6"/><circle cx="38" cy="15" r="6"/><circle cx="50" cy="26" r="6"/></svg></span>
@@ -161,6 +181,14 @@
       <button class="btn no" id="no" type="button">No puedo</button>
     </div>
     <p class="thanks" id="thanks" hidden>Perfecto, princesa. Ya no te puedes arrepentir.</p>
+  </section>
+
+  <!-- 5.4 Recuerdos icónicos (lleva a recuerdos.html) -->
+  <section class="rev party" id="recuerdos-seccion">
+    <p class="label">✦ momentos que no se olvidan ✦</p>
+    <h2>Nuestros recuerdos</h2>
+    <p class="small">Pocos momentos, pero icónicos: cada uno con su imagen, sus personajes y su música.</p>
+    <a class="chip party-go" href="recuerdos.html">Ver los recuerdos ♡</a>
   </section>
 
   <!-- 5.5 Galería de arte (lleva a galeria.html) -->

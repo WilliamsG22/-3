@@ -1,4 +1,0 @@
-Pon aquí tus canciones en formato mp3 (por ejemplo musica/cancion1.mp3, musica/cancion2.mp3).
-Luego, en app.js, dentro de CONFIG.playlist, agrega cada canción así:
-  { titulo: "Nombre", artista: "Artista", src: "musica/cancion1.mp3" }
-También puedes pegar un link de playlist de Spotify o YouTube en CONFIG.spotify o CONFIG.youtube.

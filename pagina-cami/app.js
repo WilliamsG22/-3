@@ -25,6 +25,15 @@ var CONFIG = {
   spotify: "",
   youtube: "",
 
+  /* MÚSICA DEL INDEX (la página principal): aquí va la música de cumpleaños.
+     La playlist de arriba (la de la disco) suena SOLO en playlist.html (la Party).
+     Pongo mi mp3 en musica/cumpleanos.mp3. Si ese archivo no está, suena "Cumpleaños feliz" en versión suave y tranquila (hecha por la propia página). */
+  playlistCumple: [
+    { titulo: "Cumpleaños feliz", artista: "Para Cami ♡", src: "musica/cumpleanos.mp3", melodia: "cumple" }
+  ],
+  /* true = intenta sonar apenas se entra. Los navegadores a veces piden un primer toque en la pantalla */
+  musicaAlEntrar: true,
+
   /* Pista de baile (videos en playlist.html): pon tus .mp4 en la carpeta "videos" y anótalos aquí.
      Ejemplo: { titulo: "Nuestro baile", src: "videos/baile1.mp4" } (también acepta links de YouTube) */
   videosBaile: [
@@ -57,23 +66,34 @@ var CONFIG = {
   desde: "2024-12-07",
 
   /* Datos de la invitación. Cuando se sepa, los cambio aquí */
-  fecha: "Pronto",    /* ejemplo: "Sábado 21 de noviembre" */
-  hora: "Te aviso",   /* ejemplo: "20:00 h" */
-  lugar: "Sorpresa",  /* ejemplo: "Mi casa" */
+  fecha: "Martes 29 de diciembre de 2026",    /* ejemplo: "Sábado 21 de noviembre" */
+  hora: "18:30 h",   /* ejemplo: "20:00 h" */
+  lugar: "Mi casa",  /* ejemplo: "Mi casa" */
 
   /* "Feliz cumpleaños" que va cambiando de idioma en la portada: [frase, idioma].
-     Cada una es de un idioma distinto. Para agregar otra, copio una línea y cambio los textos */
+     Alterna cumpleaños y "te amo" en cada idioma. Para agregar otra, copio una línea y cambio los textos */
   saludos: [
-    ["Happy birthday", "inglés"], ["Joyeux anniversaire", "francés"], ["Buon compleanno", "italiano"],
-    ["Feliz aniversário", "portugués"], ["Alles Gute zum Geburtstag", "alemán"],
-    ["Gelukkige verjaardag", "neerlandés"], ["Grattis på födelsedagen", "sueco"],
-    ["Wszystkiego najlepszego", "polaco"], ["La mulți ani", "rumano"],
-    ["Doğum günün kutlu olsun", "turco"], ["Χρόνια πολλά", "griego"],
-    ["С днём рождения", "ruso"], ["お誕生日おめでとう", "japonés"],
-    ["생일 축하해", "coreano"], ["生日快乐", "chino"], ["عيد ميلاد سعيد", "árabe"],
-    ["जन्मदिन मुबारक", "hindi"], ["Maligayang kaarawan", "filipino"],
-    ["Heri ya siku ya kuzaliwa", "swahili"], ["Hauʻoli lā hānau", "hawaiano"],
-    ["Felix dies natalis", "latín"]
+    ["Happy birthday", "inglés"], ["I love you ♡", "inglés"],
+    ["Joyeux anniversaire", "francés"], ["Je t’aime ♡", "francés"],
+    ["Buon compleanno", "italiano"], ["Ti amo ♡", "italiano"],
+    ["Feliz aniversário", "portugués"], ["Eu te amo ♡", "portugués"],
+    ["Alles Gute zum Geburtstag", "alemán"], ["Ich liebe dich ♡", "alemán"],
+    ["Gelukkige verjaardag", "neerlandés"], ["Ik hou van je ♡", "neerlandés"],
+    ["Grattis på födelsedagen", "sueco"], ["Jag älskar dig ♡", "sueco"],
+    ["Wszystkiego najlepszego", "polaco"], ["Kocham cię ♡", "polaco"],
+    ["La mulți ani", "rumano"], ["Te iubesc ♡", "rumano"],
+    ["Doğum günün kutlu olsun", "turco"], ["Seni seviyorum ♡", "turco"],
+    ["Χρόνια πολλά", "griego"], ["Σ’ αγαπώ ♡", "griego"],
+    ["С днём рождения", "ruso"], ["Я тебя люблю ♡", "ruso"],
+    ["お誕生日おめでとう", "japonés"], ["愛してる ♡", "japonés"],
+    ["생일 축하해", "coreano"], ["사랑해 ♡", "coreano"],
+    ["生日快乐", "chino"], ["我爱你 ♡", "chino"],
+    ["عيد ميلاد سعيد", "árabe"], ["أحبك ♡", "árabe"],
+    ["जन्मदिन मुबारक", "hindi"], ["मैं तुमसे प्यार करता हूँ ♡", "hindi"],
+    ["Maligayang kaarawan", "filipino"], ["Mahal kita ♡", "filipino"],
+    ["Heri ya siku ya kuzaliwa", "swahili"], ["Nakupenda ♡", "swahili"],
+    ["Hauʻoli lā hānau", "hawaiano"], ["Aloha wau iā ʻoe ♡", "hawaiano"],
+    ["Felix dies natalis", "latín"], ["Te amo ♡", "latín"]
   ],
 
   /* Las 99 razones. Puedo cambiar el texto de cualquiera, pero tienen que ser 99 para que el título calce */
@@ -446,14 +466,39 @@ var CONFIG = {
   if ($("no") && $("arena")) {
   var no = $("no"), arena = $("arena"), intentos = 0;
   var textos = ["No puedo", "¿Segura?", "Piénsalo, bebé", "Casi", "Ni lo intentes", "Rendirse es lindo"];
+  /* Explota en pedacitos y desaparece */
+  function explotar() {
+    var caja = no.getBoundingClientRect();
+    var x = caja.left + caja.width / 2, y = caja.top + caja.height / 2;
+    no.remove();
+    if (reduce) return;
+    var cosas = ["✦", "♡", "●", "■", "★", "💥"];
+    var colores = ["#FFE8A3", "#FFC4D2", "#A85A26", "#F6A9BD", "#633B25"];
+    for (var i = 0; i < 36; i++) {
+      var p = document.createElement("span");
+      p.textContent = i === 0 ? "💥" : cosas[i % (cosas.length - 1)];
+      p.setAttribute("aria-hidden", "true");
+      p.style.cssText = "position:fixed;z-index:999;pointer-events:none;left:" + x + "px;top:" + y + "px;" +
+        "font-size:" + (i === 0 ? 80 : 14 + Math.random() * 18) + "px;color:" + colores[i % colores.length];
+      document.body.appendChild(p);
+      var ang = Math.random() * Math.PI * 2, lejos = i === 0 ? 0 : 60 + Math.random() * 160;
+      p.animate([
+        { transform: "translate(-50%,-50%) scale(" + (i === 0 ? 0.3 : 1) + ")", opacity: 1 },
+        { transform: "translate(calc(-50% + " + Math.cos(ang) * lejos + "px), calc(-50% + " + (Math.sin(ang) * lejos + 40) + "px)) rotate(" + (i === 0 ? 0 : 360) + "deg) scale(" + (i === 0 ? 1.6 : 0.3) + ")", opacity: 0 }
+      ], { duration: 900, easing: "cubic-bezier(.15,.7,.4,1)", fill: "forwards" });
+      setTimeout(function (n) { n.remove(); }, 950, p);
+    }
+  }
   function huir() {
+    if (!no.isConnected) return;
     intentos++;
+    if (intentos >= textos.length) { explotar(); return; }   /* después de varios intentos, chao botón */
     /* calculo cuánto espacio libre tiene el botón dentro de la caja y lo muevo a un punto al azar */
     var w = arena.clientWidth - no.offsetWidth;
     var h = arena.clientHeight - no.offsetHeight;
     no.style.left = Math.max(0, Math.random() * w) + "px";
     no.style.top = (no.offsetHeight / 2 + Math.random() * h) + "px";
-    no.textContent = textos[Math.min(intentos, textos.length - 1)];
+    no.textContent = textos[intentos];
   }
   no.addEventListener("pointerenter", huir);   /* cuando el mouse se acerca */
   no.addEventListener("touchstart", function (e) { e.preventDefault(); huir(); }, { passive: false }); /* en celular */
@@ -603,8 +648,18 @@ var CONFIG = {
     ["C5","E5","G5","C6","G5","E5","F5","D5", 0,"D5","F5","A5","G5","E5","C5",0, "E5","G5","C6","A5","G5","F5","E5","D5", "C5","E5","G5","E5","C5",0],
     ["G4","C5","E5","G5","E5","C5","A4","C5", "D5","F5","A5","G5","E5","D5","C5",0, "G4","C5","E5","A5","G5","E5","D5","F5", "E5","D5","C5",0]
   ];
-  var canciones = (CONFIG.playlist && CONFIG.playlist.length)
-    ? CONFIG.playlist.slice()
+  var esPaginaParty = !!($("pl-lista") || document.body.classList.contains("modo-disco"));
+  var listaBase = (!esPaginaParty && CONFIG.playlistCumple && CONFIG.playlistCumple.length)
+    ? CONFIG.playlistCumple : CONFIG.playlist;
+  /* "Cumpleaños feliz": [nota, tiempos que dura] */
+  var CUMPLE = [
+    ["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
+    ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
+    ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
+    ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2]
+  ];
+  var canciones = (listaBase && listaBase.length)
+    ? listaBase.map(function (c) { return Object.assign({}, c); })
     : [{ titulo: "Cajita de Pompompurin", artista: "Melodía dulce", src: CONFIG.musica || "" }];
   if (CONFIG.musica && canciones[0] && !canciones[0].src) {
     canciones[0] = { titulo: "Nuestra canción", artista: "Música especial", src: CONFIG.musica };
@@ -629,8 +684,120 @@ var CONFIG = {
     o.connect(g); o2.connect(g); g.connect(ctx.destination);
     o.start(t); o2.start(t); o.stop(t + 1.2); o2.stop(t + 1.2);
   }
+  /* ---------- Versión lofi de "Cumpleaños feliz": suave, cálida y nostálgica (sin tristeza) ---------- */
+  var NOTA_MIDI = { G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, F5: 77, G5: 79 };
+  var LOFI_SEG = 0.85;      /* segundos por tiempo (más grande = más lento) */
+  var LOFI_TIEMPOS = 31;    /* largo de cada vuelta, en tiempos */
+  var ACORDES = {
+    CM7: [48, 55, 59, 64], G7: [47, 53, 55, 62], AM7: [45, 52, 55, 60], FM7: [53, 57, 60, 64]
+  };
+  var LOFI_CAMBIOS = [[0, "CM7"], [6, "G7"], [10, "CM7"], [15.5, "AM7"], [19, "FM7"], [23, "CM7"]];
+  var lofi = null;
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function lofiEventos() {
+    var ev = [], b = 0, i;
+    for (i = 0; i < CUMPLE.length; i++) {
+      ev.push({ b: b, tipo: "mel", m: NOTA_MIDI[CUMPLE[i][0]], d: CUMPLE[i][1] });
+      b += CUMPLE[i][1];
+    }
+    ev.sort(function (x, y) { return x.b - y.b; });
+    return ev;
+  }
+  function lofiRuido(seg, esparcido) {
+    var n = Math.floor(ctx.sampleRate * seg), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) {
+      d[i] = esparcido ? (Math.random() < 0.0009 ? (Math.random() * 2 - 1) : (Math.random() * 2 - 1) * 0.02) : (Math.random() * 2 - 1);
+    }
+    return buf;
+  }
+  function lofiIniciar() {
+    lofiParar();
+    var master = ctx.createGain(), filtro = ctx.createBiquadFilter();
+    master.gain.value = 0.55;
+    filtro.type = "lowpass"; filtro.frequency.value = 2000; filtro.Q.value = 0.3;
+    master.connect(filtro); filtro.connect(ctx.destination);
+    var t0 = ctx.currentTime + 0.3;
+    /* Primero suena "Cumpleaños feliz" una vez; casi al terminar entra la música ambiente */
+    lofi = { master: master, ev: lofiEventos(), pos: 0, t0: t0, sigAmb: t0 + 24 * LOFI_SEG, iAmb: 0 };
+  }
+  function lofiParar() {
+    if (!lofi) return;
+    var l = lofi; lofi = null;
+    try {
+      l.master.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+      setTimeout(function () { try { l.master.disconnect(); } catch (e) {} }, 500);
+    } catch (e) {}
+  }
+  function lofiPiano(f, t, d, v) {
+    var g = ctx.createGain(), o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), det = (Math.random() - 0.5) * 8;
+    o1.type = "sine"; o1.frequency.value = f; o1.detune.value = det;
+    o2.type = "sine"; o2.frequency.value = f * 2; o2.detune.value = det;
+    g2.gain.setValueAtTime(0.35, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(1.3, d * LOFI_SEG * 1.5));
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(lofi.master);
+    o1.start(t); o2.start(t); o1.stop(t + 2.6); o2.stop(t + 2.6);
+  }
+  function lofiColchon(f, t, d, v, ataque) {
+    ataque = ataque || 0.35;
+    var g = ctx.createGain(), o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), dur = d * LOFI_SEG;
+    o1.type = "triangle"; o1.frequency.value = f; o1.detune.value = -5;
+    o2.type = "sine"; o2.frequency.value = f; o2.detune.value = 6;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + ataque);
+    g.gain.setValueAtTime(v, t + Math.max(ataque + 0.05, dur - 0.1));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + (ataque > 1 ? 3 : 0.9));
+    o1.connect(g); o2.connect(g); g.connect(lofi.master);
+    o1.start(t); o2.start(t); o1.stop(t + dur + 3.5); o2.stop(t + dur + 3.5);
+  }
+  function lofiHat(t, fuerte) {
+    var src = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    src.buffer = lofi.hatBuf;
+    f.type = "highpass"; f.frequency.value = 6500;
+    g.gain.setValueAtTime(fuerte ? 0.05 : 0.025, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    src.connect(f); f.connect(g); g.connect(lofi.master);
+    src.start(t);
+  }
+  function lofiSonar(e, t) {
+    if (e.tipo === "mel") { lofiPiano(mtof(e.m), t, e.d, 0.16); }
+
+  }
+  /* Música ambiente: acordes suaves que cambian despacito y de vez en cuando una notita de campanita */
+  var AMB_ORDEN = ["CM7", "AM7", "FM7", "G7"];
+  var AMB_NOTAS = [72, 74, 76, 79, 81];   /* do, re, mi, sol, la (siempre suenan bonito juntas) */
+  function lofiAmbiente() {
+    var t = lofi.sigAmb, ac = ACORDES[AMB_ORDEN[lofi.iAmb % AMB_ORDEN.length]];
+    ac.forEach(function (m, k) { lofiColchon(mtof(m), t + k * 0.05, 9.5 / LOFI_SEG, 0.03, 2.5); });
+    var cuantas = 2 + Math.floor(Math.random() * 2);
+    for (var k = 0; k < cuantas; k++) {
+      var m = AMB_NOTAS[Math.floor(Math.random() * AMB_NOTAS.length)];
+      lofiPiano(mtof(m), t + 1.8 + k * 2.4 + Math.random() * 0.8, 1, 0.05);
+    }
+    lofi.iAmb++;
+    lofi.sigAmb += 8;
+  }
+  function lofiTick() {
+    if (!sonando || !lofi) return;
+    var limite = ctx.currentTime + 0.7 - lofi.t0;
+    while (lofi.pos < lofi.ev.length && lofi.ev[lofi.pos].b * LOFI_SEG <= limite) {
+      var e = lofi.ev[lofi.pos++];
+      lofiSonar(e, Math.max(ctx.currentTime, lofi.t0 + e.b * LOFI_SEG + (Math.random() - 0.5) * 0.03));
+    }
+    if (lofi.pos >= lofi.ev.length) {
+      while (lofi.sigAmb < ctx.currentTime + 0.7) { lofiAmbiente(); }
+    }
+    timer = setTimeout(lofiTick, 200);
+  }
+
   function tocarMelodia() {
     if (!sonando || canciones[indice].src) return;
+    if (canciones[indice].melodia === "cumple") {
+      lofiIniciar();
+      lofiTick();
+      return;
+    }
     var mel = MELODIAS[indice % MELODIAS.length];
     var n = mel[paso % mel.length];
     if (n && NOTAS[n]) nota(NOTAS[n], ctx.currentTime + 0.02);
@@ -666,6 +833,7 @@ var CONFIG = {
   var faseBalanceo = 0, ultimoTsRitmo = 0;
 
   function conectarAnalizador() {
+    if (ctx && ctx.state === "suspended") ctx.resume();
     if (fuenteAudioConectada || location.protocol === "file:") return;
     try {
       if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -759,8 +927,25 @@ var CONFIG = {
   }
   function detenerTodo() {
     clearTimeout(timer);
+    lofiParar();
     if (!audio.paused) audio.pause();
     sonando = false;
+  }
+  var esperandoToque = false, pausaManual = false;
+  function esperarToque() {
+    if (esperandoToque) return;
+    esperandoToque = true;
+    var evs = ["pointerup", "touchend", "click", "keydown"];
+    function quitar() {
+      esperandoToque = false;
+      evs.forEach(function (ev) { document.removeEventListener(ev, ir, true); });
+    }
+    function ir(e) {
+      quitar();
+      if (e && e.target && e.target.closest && e.target.closest("#music")) return;
+      if (!sonando && !pausaManual) iniciarActual();
+    }
+    evs.forEach(function (ev) { document.addEventListener(ev, ir, true); });
   }
   function iniciarActual() {
     var actual = canciones[indice];
@@ -774,6 +959,111 @@ var CONFIG = {
         sonando = true;
         actualizarUI();
 
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        if (err && err.name === "NotAllowedError") {
+          sonando = false;
+          actualizarUI();
+          esperarToque();
+          return;
+        }
+        actual.src = "";
+        iniciarActual();
+      });
+      return;
+    }
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {
+      sonando = false;
+      actualizarUI();
+      esperarToque();
+      return;
+    }
+    try {
+      if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+      if (ctx.state === "suspended") { ctx.resume(); }
+      sonando = true;
+      paso = 0;
+      clearTimeout(timer);
+      tocarMelodia();
+      actualizarUI();
+    } catch (e) {
+      sonando = false;
+      actualizarUI();
+    }
+  }
+  function seleccionar(i, autoPlay) {
+    detenerTodo();
+    indice = (i + canciones.length) % canciones.length;
+    if (plBarra) plBarra.value = 0;
+    if ($("pl-tiempo-act")) $("pl-tiempo-act").textContent = "0:00";
+    if ($("pl-tiempo-tot")) $("pl-tiempo-tot").textContent = "0:00";
+    if (autoPlay) {
+      iniciarActual();
+      rafagaBolaDisco();
+    } else {
+      actualizarUI();
+    }
+  }
+  function alternarPlay() {
+    if (sonando) {
+      pausaManual = true;
+      detenerTodo();
+      actualizarUI();
+    } else {
+      pausaManual = false;
+      iniciarActual();
+      rafagaBolaDisco();
+    }
+  }
+
+  audio.addEventListener("timeupdate", function () {
+    if (!audio.duration) return;
+    if (plBarra) plBarra.value = Math.round((audio.currentTime / audio.duration) * 100);
+    if ($("pl-tiempo-act")) $("pl-tiempo-act").textContent = fmtTiempo(audio.currentTime);
+    if ($("pl-tiempo-tot")) $("pl-tiempo-tot").textContent = fmtTiempo(audio.duration);
+  });
+  audio.addEventListener("ended", function () { seleccionar(indice + 1, true); });
+  audio.addEventListener("error", function () {
+    if (canciones[indice] && canciones[indice].src) {
+      canciones[indice].src = "";
+      if (sonando) iniciarActual();
+      else actualizarUI();
+    }
+  });
+  if (plBarra) plBarra.addEventListener("input", function () {
+    if (audio.duration) audio.currentTime = (plBarra.value / 100) * audio.duration;
+  });
+
+  if (plPlay) plPlay.addEventListener("click", alternarPlay);
+  if (btn) btn.addEventListener("click", alternarPlay);
+  if ($("pl-prev")) $("pl-prev").addEventListener("click", function () { seleccionar(indice - 1, sonando); });
+  if ($("pl-next")) $("pl-next").addEventListener("click", function () { seleccionar(indice + 1, sonando); });
+  var boomBtn = $("party-boom");
+  if (boomBtn) {
+    boomBtn.addEventListener("click", function () {
+      boomBtn.classList.remove("boom-disparo");
+      void boomBtn.offsetWidth;
+      boomBtn.classList.add("boom-disparo");
+      if (!reduce && typeof lanzar === "function") {
+        var r = boomBtn.getBoundingClientRect();
+        lanzar({
+          x: r.left + r.width / 2,
+          y: r.top + r.height / 2,
+          cantidad: 110,
+          party: true
+        });
+        setTimeout(function () {
+          lanzar({
+            x: innerWidth / 2,
+            y: innerHeight * 0.24,
+            cantidad: 65,
+            suave: true,
+            party: true
+          });
+        }, 140);
+      }
+    });
+  }
   /* --- Cambio sorpresa de baile de Pompompurin en la pista --- */
   var pomBailarin = $("pom-bailarin");
   if (pomBailarin) {
@@ -836,95 +1126,62 @@ var CONFIG = {
     }
   }
 
-      }).catch(function () {
-        actual.src = "";
-        iniciarActual();
-      });
-      return;
-    }
-    try {
-      if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); }
-      if (ctx.state === "suspended") { ctx.resume(); }
-      sonando = true;
-      paso = 0;
-      clearTimeout(timer);
-      tocarMelodia();
-      actualizarUI();
-    } catch (e) {
-      sonando = false;
-      actualizarUI();
-    }
-  }
-  function seleccionar(i, autoPlay) {
-    detenerTodo();
-    indice = (i + canciones.length) % canciones.length;
-    if (plBarra) plBarra.value = 0;
-    if ($("pl-tiempo-act")) $("pl-tiempo-act").textContent = "0:00";
-    if ($("pl-tiempo-tot")) $("pl-tiempo-tot").textContent = "0:00";
-    if (autoPlay) {
-      iniciarActual();
-      rafagaBolaDisco();
-    } else {
-      actualizarUI();
-    }
-  }
-  function alternarPlay() {
-    if (sonando) {
-      detenerTodo();
-      actualizarUI();
-    } else {
-      iniciarActual();
-      rafagaBolaDisco();
-    }
-  }
 
-  audio.addEventListener("timeupdate", function () {
-    if (!audio.duration) return;
-    if (plBarra) plBarra.value = Math.round((audio.currentTime / audio.duration) * 100);
-    if ($("pl-tiempo-act")) $("pl-tiempo-act").textContent = fmtTiempo(audio.currentTime);
-    if ($("pl-tiempo-tot")) $("pl-tiempo-tot").textContent = fmtTiempo(audio.duration);
-  });
-  audio.addEventListener("ended", function () { seleccionar(indice + 1, true); });
-  audio.addEventListener("error", function () {
-    if (canciones[indice] && canciones[indice].src) {
-      canciones[indice].src = "";
-      if (sonando) iniciarActual();
-      else actualizarUI();
-    }
-  });
-  if (plBarra) plBarra.addEventListener("input", function () {
-    if (audio.duration) audio.currentTime = (plBarra.value / 100) * audio.duration;
-  });
-
-  if (plPlay) plPlay.addEventListener("click", alternarPlay);
-  if (btn) btn.addEventListener("click", alternarPlay);
-  if ($("pl-prev")) $("pl-prev").addEventListener("click", function () { seleccionar(indice - 1, sonando); });
-  if ($("pl-next")) $("pl-next").addEventListener("click", function () { seleccionar(indice + 1, sonando); });
-  var boomBtn = $("party-boom");
-  if (boomBtn) {
-    boomBtn.addEventListener("click", function () {
-      boomBtn.classList.remove("boom-disparo");
-      void boomBtn.offsetWidth;
-      boomBtn.classList.add("boom-disparo");
-      if (!reduce && typeof lanzar === "function") {
-        var r = boomBtn.getBoundingClientRect();
-        lanzar({
-          x: r.left + r.width / 2,
-          y: r.top + r.height / 2,
-          cantidad: 110,
-          party: true
-        });
-        setTimeout(function () {
-          lanzar({
-            x: innerWidth / 2,
-            y: innerHeight * 0.24,
-            cantidad: 65,
-            suave: true,
-            party: true
-          });
-        }, 140);
-      }
-    });
-  }
   actualizarUI();
+  if (!esPaginaParty && CONFIG.musicaAlEntrar !== false) { iniciarActual(); }
+})();
+
+/* ============================================================
+   MENÚ de arriba (index): abrir/cerrar en celular y marcar la sección donde estoy
+   ============================================================ */
+(function () {
+  var menu = document.getElementById("menu");
+  if (!menu) return;
+  var toggle = document.getElementById("menu-toggle");
+  var enlaces = Array.prototype.slice.call(menu.querySelectorAll('a[href^="#"]'));
+  var secciones = [];
+
+  /* Si una sección está escondida (por ejemplo "Momentos" sin fotos), su enlace no se muestra */
+  enlaces.forEach(function (a) {
+    var s = document.querySelector(a.getAttribute("href"));
+    if (!s || s.hidden) { a.parentNode.hidden = true; }
+    else { secciones.push({ a: a, s: s }); }
+  });
+
+  function cerrar() {
+    menu.classList.remove("abierto");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Abrir menú");
+  }
+  toggle.addEventListener("click", function () {
+    var abierto = menu.classList.toggle("abierto");
+    toggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+    toggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  });
+  menu.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("a")) cerrar();
+  });
+  document.addEventListener("click", function (e) {
+    if (!menu.contains(e.target)) cerrar();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") cerrar();
+  });
+
+  /* Marca en el menú la sección que se está viendo */
+  function marcar(a) {
+    enlaces.forEach(function (x) { x.classList.toggle("activo", x === a); if (x === a) { x.setAttribute("aria-current", "true"); } else { x.removeAttribute("aria-current"); } });
+  }
+  if (secciones.length) marcar(secciones[0].a);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        for (var i = 0; i < secciones.length; i++) {
+          if (secciones[i].s === en.target) { marcar(secciones[i].a); break; }
+        }
+      });
+    }, { rootMargin: "-35% 0px -60% 0px", threshold: 0 });
+    secciones.forEach(function (x) { io.observe(x.s); });
+  }
 })();

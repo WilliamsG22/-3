@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>¡La Fiesta Disco de Cami! ♫</title>
+  <link rel="icon" type="image/png" href="iconos/party.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap">
   <link rel="stylesheet" href="estilos.css">
@@ -233,7 +234,7 @@
     })();
   </script>
 </head>
-<body class="modo-disco">
+<body class="modo-disco con-menu">
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="fondo" id="fondo" aria-hidden="true"></div>
@@ -255,6 +256,24 @@
 <div class="party-margen-der" aria-hidden="true">
   <img class="party-margen-img margen-trio" src="videos/gatitos-trio.webp" alt="">
 </div>
+
+<!-- MENÚ de arriba (el mismo del index; aquí los enlaces llevan de vuelta al index) -->
+<nav class="menu menu-compacto" id="menu" aria-label="Menú principal">
+  <div class="menu-barra">
+    <a class="menu-logo" href="index.html"><span aria-hidden="true">♡</span> Cami</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    <ul class="menu-links" id="menu-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#sorpresas">Sorpresas</a></li>
+      <li><a href="index.html#contador">Juntos</a></li>
+      <li><a href="index.html#razones">99 razones</a></li>
+      <li><a href="index.html#invitacion">Invitación</a></li>
+      <li><a class="menu-extra" href="recuerdos.html">Recuerdos</a></li>
+      <li><a class="menu-extra" href="galeria.html">Galería</a></li>
+      <li><a class="menu-extra activo" href="playlist.html" aria-current="page">Party ♫</a></li>
+    </ul>
+  </div>
+</nav>
 
 <div class="wrap party-wrap">
   <nav class="party-nav">

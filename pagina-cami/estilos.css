@@ -1292,3 +1292,140 @@ body.modo-disco.en-ritmo .pista-gatitos-grabando {
   .pista-gatitos-grabando { width: 22%; right: 18%; bottom: -5px; }
   .pista-gatito-maracas { width: 19%; right: 4px; bottom: 2px; }
 }
+
+
+/* ============================================================
+   MENÚ de arriba (index)
+   ============================================================ */
+body.con-menu .wrap { padding-top: 96px; }
+body.con-menu header[id], body.con-menu section[id] { scroll-margin-top: 96px; }
+.menu {
+  position: fixed; z-index: 40; left: 50%; transform: translateX(-50%);
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  width: min(calc(100% - 24px), 1020px);
+}
+.menu-barra {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 8px 7px 18px;
+  background: rgba(255, 252, 243, .92);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 2.5px solid var(--cafe); border-radius: 999px;
+  box-shadow: 0 5px 0 rgba(99, 59, 37, .14), var(--sombra);
+}
+.menu-logo {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-family: var(--f-display); font-weight: 800; font-size: 23px; line-height: 1;
+  color: var(--cafe); text-decoration: none;
+}
+.menu-logo span { color: #f0a9bb; font-size: 20px; }
+.menu-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 3px; }
+.menu-links li[hidden] { display: none; }
+.menu-links a {
+  display: block; padding: 8px 13px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--f-body); font-weight: 800; font-size: 15px; color: var(--cafe); text-decoration: none;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.menu-links a:hover { background: var(--mantequilla); transform: translateY(-1px); }
+.menu-links a.activo { background: var(--mantequilla); box-shadow: inset 0 0 0 2px rgba(168, 90, 38, .35); }
+.menu-links a.menu-extra { background: var(--rosa); box-shadow: inset 0 0 0 2px rgba(99, 59, 37, .18); }
+.menu-links a.menu-extra:hover { background: #ffb3c6; }
+.menu-links a:focus-visible, .menu-logo:focus-visible, .menu-toggle:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 2px; }
+
+.menu-toggle {
+  display: none; position: relative; flex: 0 0 auto; width: 44px; height: 44px; padding: 0;
+  background: var(--mantequilla); border: 2.5px solid var(--cafe); border-radius: 50%;
+}
+.menu-toggle i {
+  position: absolute; left: 11px; right: 11px; height: 3px; border-radius: 3px; background: var(--cafe);
+  transition: transform .25s ease, opacity .2s ease, top .25s ease;
+}
+.menu-toggle i:nth-child(1) { top: 13px; }
+.menu-toggle i:nth-child(2) { top: 19.5px; }
+.menu-toggle i:nth-child(3) { top: 26px; }
+.menu.abierto .menu-toggle i:nth-child(1) { top: 19.5px; transform: rotate(45deg); }
+.menu.abierto .menu-toggle i:nth-child(2) { opacity: 0; }
+.menu.abierto .menu-toggle i:nth-child(3) { top: 19.5px; transform: rotate(-45deg); }
+
+@media (max-width: 940px) {
+  body.con-menu .wrap { padding-top: 86px; }
+  .menu-toggle { display: block; }
+  .menu-links {
+    position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 5px; padding: 12px;
+    background: var(--blanco); border: 2.5px solid var(--cafe); border-radius: 28px;
+    box-shadow: 0 6px 0 rgba(99, 59, 37, .14), var(--sombra);
+    max-height: calc(100vh - 100px); overflow-y: auto;
+    opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98); transform-origin: top center;
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .menu.abierto .menu-links { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .menu-links a { padding: 12px 16px; font-size: 17px; text-align: center; }
+  .menu-links a:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-links, .menu-links a, .menu-toggle i { transition: none; }
+}
+
+
+/* ---------- MENÚ en la Party (modo disco) ---------- */
+body.modo-disco .menu-barra {
+  background: linear-gradient(135deg, rgba(46, 20, 82, .94), rgba(22, 10, 44, .96));
+  border-color: #FFE8A3;
+  box-shadow: 0 5px 0 #0d051a, 0 0 18px rgba(255, 196, 210, .3);
+}
+body.modo-disco .menu-logo { color: #FFE8A3; text-shadow: 0 0 10px rgba(255, 232, 163, .45); }
+body.modo-disco .menu-links a { color: #FFE8A3; }
+body.modo-disco .menu-links a:hover { background: rgba(255, 232, 163, .16); }
+body.modo-disco .menu-links a.activo { background: rgba(255, 232, 163, .2); box-shadow: inset 0 0 0 2px rgba(255, 232, 163, .5); }
+body.modo-disco .menu-links a.menu-extra { background: rgba(114, 245, 255, .14); color: #dffcff; box-shadow: inset 0 0 0 2px rgba(114, 245, 255, .45); }
+body.modo-disco .menu-links a.menu-extra.activo { background: rgba(255, 196, 210, .22); color: #FFE8A3; box-shadow: inset 0 0 0 2px rgba(255, 232, 163, .6); }
+body.modo-disco .menu-toggle { background: rgba(255, 232, 163, .16); border-color: #FFE8A3; }
+body.modo-disco .menu-toggle i { background: #FFE8A3; }
+@media (max-width: 940px) {
+  body.modo-disco .menu-links {
+    background: linear-gradient(160deg, rgba(46, 20, 82, .98), rgba(22, 10, 44, .98));
+    border-color: #FFE8A3;
+    box-shadow: 0 6px 0 #0d051a, 0 0 20px rgba(255, 196, 210, .3);
+  }
+}
+
+
+/* ---------- MENÚ COMPACTO (Party): solo un botón chiquito, el menú se abre al tocarlo ---------- */
+body.modo-disco.con-menu .wrap { padding-top: 22px; }
+body.modo-disco .menu.menu-compacto {
+  left: auto; transform: none; width: auto;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  top: calc(10px + env(safe-area-inset-top, 0px));
+}
+body.modo-disco .menu.menu-compacto .menu-barra {
+  padding: 0; background: none; border: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.modo-disco .menu.menu-compacto .menu-logo { display: none; }
+body.modo-disco .menu.menu-compacto .menu-toggle {
+  display: block; width: 40px; height: 40px;
+  background: rgba(30, 14, 58, .85); box-shadow: 0 3px 0 #0d051a, 0 0 12px rgba(255, 196, 210, .3);
+  opacity: .8; transition: opacity .2s ease, transform .2s ease;
+}
+body.modo-disco .menu.menu-compacto .menu-toggle:hover,
+body.modo-disco .menu.menu-compacto.abierto .menu-toggle { opacity: 1; }
+body.modo-disco .menu.menu-compacto .menu-toggle i { left: 10px; right: 10px; }
+body.modo-disco .menu.menu-compacto .menu-toggle i:nth-child(1) { top: 11px; }
+body.modo-disco .menu.menu-compacto .menu-toggle i:nth-child(2) { top: 17.5px; }
+body.modo-disco .menu.menu-compacto .menu-toggle i:nth-child(3) { top: 24px; }
+body.modo-disco .menu.menu-compacto.abierto .menu-toggle i:nth-child(1) { top: 17.5px; }
+body.modo-disco .menu.menu-compacto.abierto .menu-toggle i:nth-child(3) { top: 17.5px; }
+body.modo-disco .menu.menu-compacto .menu-links {
+  position: absolute; top: calc(100% + 8px); right: 0; left: auto;
+  width: min(250px, calc(100vw - 24px));
+  flex-direction: column; align-items: stretch; gap: 5px; padding: 12px;
+  background: linear-gradient(160deg, rgba(46, 20, 82, .98), rgba(22, 10, 44, .98));
+  border: 2.5px solid #FFE8A3; border-radius: 24px;
+  box-shadow: 0 6px 0 #0d051a, 0 0 20px rgba(255, 196, 210, .3);
+  max-height: calc(100vh - 80px); overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98); transform-origin: top right;
+  transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+}
+body.modo-disco .menu.menu-compacto.abierto .menu-links { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+body.modo-disco .menu.menu-compacto .menu-links a { padding: 11px 16px; font-size: 16px; text-align: center; }
+body.modo-disco .menu.menu-compacto .menu-links a:hover { transform: none; }
